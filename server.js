@@ -59,7 +59,7 @@ function getLanIPs() {
 }
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log('\n心屿自评 PWA 本地预览服务已启动：');
+  console.log('\n心悦 PWA 本地预览服务已启动：');
   console.log(`  本机访问：http://localhost:${PORT}`);
   const ips = getLanIPs();
   if (ips.length > 0) {

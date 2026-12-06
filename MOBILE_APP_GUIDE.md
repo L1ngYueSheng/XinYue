@@ -1,4 +1,4 @@
-# 心屿自评 · 手机端 App 使用与打包指南
+# 心悦 · 手机端 App 使用与打包指南
 
 本项目同时支持 **PWA 手机网页应用（苹果 iPhone / 安卓通用）** 与 **Capacitor 原生安卓工程（可云端一键生成 `.apk` 安装包）**。
 
@@ -35,7 +35,7 @@ node server.js
    git push -u origin main
    ```
 3. 打开 GitHub 仓库顶部的 **Actions** 页面，等待 **Build Android APK** 工作流跑完（约 2–4 分钟，显示绿色对勾 ✅）。
-4. 点进该次构建记录，在页面最下方的 **Artifacts** 区域下载 **`xinyu-mental-health-apk`**，解压即可得到 `app-debug.apk`，发送到安卓手机点击安装即可！
+4. 点进该次构建记录，在页面最下方的 **Artifacts** 区域下载 **`xinyue-android-apk`**，解压即可得到 `app-debug.apk`，发送到安卓手机点击安装即可！
 
 ---
 
