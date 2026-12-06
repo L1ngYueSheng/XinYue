@@ -1,0 +1,18 @@
+{
+  "name": "xinyu-mental-health",
+  "version": "1.0.0",
+  "private": true,
+  "description": "心屿 · 心理健康多维自评与照护（PWA + Capacitor Android）",
+  "scripts": {
+    "sync:web": "node -e \"require('fs').copyFileSync('index.html','www/index.html')\"",
+    "cap:sync": "node -e \"require('fs').copyFileSync('index.html','www/index.html')\" && npx cap sync android",
+    "preview": "node server.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0"
+  }
+}

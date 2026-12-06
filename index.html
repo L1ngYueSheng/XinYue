@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F6F8F7" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="心屿自评" />
+  <title>心理健康多维全景自评与每日照护工具（16 大专业量表）</title>
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FBFA;
+      --border: #E5EAE8;
+      --border-strong: #CBD5D1;
+      --text: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --primary: #2A7B76;
+      --primary-hover: #21635F;
+      --primary-soft: #ECF6F5;
+
+      --crisis: #E11D48;
+      --crisis-soft: #FFF1F2;
+      --crisis-border: #FECDD3;
+      --crisis-text: #881337;
+
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --mod-soft: #FFEDD5;
+      --mod-text: #C2410C;
+      --high: #DC2626;
+      --high-soft: #FEF2F2;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      --accent: #2A7B76;
+      --accent-soft: #ECF6F5;
+      --accent-border: #A7D7D3;
+      --accent-text: #115E59;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    html.font-large {
+      font-size: 18.5px;
+    }
+
+    html.theme-night {
+      --bg: #121719;
+      --surface: #1A2124;
+      --surface-soft: #20292D;
+      --border: #2C373C;
+      --border-strong: #3E4C52;
+      --text: #E6ECEB;
+      --text-secondary: #B8C4C2;
+      --text-muted: #8FA09E;
+
+      --primary: #48A9A3;
+      --primary-hover: #5CC0BA;
+      --primary-soft: rgba(72, 169, 163, 0.16);
+
+      --crisis: #FB7185;
+      --crisis-soft: rgba(225, 29, 72, 0.16);
+      --crisis-border: rgba(251, 113, 133, 0.35);
+      --crisis-text: #FECDD3;
+
+      --ok: #34D399;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --warn: #FBBF24;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --mod-soft: rgba(249, 115, 22, 0.18);
+      --mod-text: #FDBA74;
+      --high: #F87171;
+      --high-soft: rgba(239, 68, 68, 0.16);
+
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .dim-gad    { --accent: #D97706; --accent-soft: #FEF3C7; --accent-border: #FDE68A; --accent-text: #92400E; }
+    .dim-phq    { --accent: #4F46E5; --accent-soft: #EEF2FF; --accent-border: #C7D2FE; --accent-text: #3730A3; }
+    .dim-mdq    { --accent: #7C3AED; --accent-soft: #F3E8FF; --accent-border: #DDD6FE; --accent-text: #5B21B6; }
+    .dim-isi    { --accent: #0284C7; --accent-soft: #E0F2FE; --accent-border: #BAE6FD; --accent-text: #075985; }
+    .dim-phq15  { --accent: #0D9488; --accent-soft: #CCFBF1; --accent-border: #99F6E4; --accent-text: #115E59; }
+    .dim-pss    { --accent: #EA580C; --accent-soft: #FFEDD5; --accent-border: #FED7AA; --accent-text: #9A3412; }
+    .dim-ocir   { --accent: #0891B2; --accent-soft: #CFFAFE; --accent-border: #A5F3FC; --accent-text: #155E75; }
+    .dim-spin   { --accent: #DB2777; --accent-soft: #FCE7F3; --accent-border: #FBCFE8; --accent-text: #9D174D; }
+    .dim-asrs   { --accent: #CA8A04; --accent-soft: #FEF9C3; --accent-border: #FEF08A; --accent-text: #854D0E; }
+    .dim-ptsd   { --accent: #DC2626; --accent-soft: #FEE2E2; --accent-border: #FECACA; --accent-text: #991B1B; }
+    .dim-cdrisc { --accent: #059669; --accent-soft: #D1FAE5; --accent-border: #A7F3D0; --accent-text: #065F46; }
+    .dim-msibpd { --accent: #9333EA; --accent-soft: #F3E8FF; --accent-border: #E9D5FF; --accent-text: #6B21A8; }
+    .dim-burnout{ --accent: #B45309; --accent-soft: #FEF3C7; --accent-border: #FCD34D; --accent-text: #78350F; }
+    .dim-ucla   { --accent: #2563EB; --accent-soft: #DBEAFE; --accent-border: #BFDBFE; --accent-text: #1E40AF; }
+    .dim-scoff  { --accent: #BE185D; --accent-soft: #FCE7F3; --accent-border: #F9A8D4; --accent-text: #831843; }
+    .dim-sassv  { --accent: #4338CA; --accent-soft: #E0E7FF; --accent-border: #C7D2FE; --accent-text: #312E81; }
+
+    html.theme-night .dim-gad,
+    html.theme-night .dim-phq,
+    html.theme-night .dim-mdq,
+    html.theme-night .dim-isi,
+    html.theme-night .dim-phq15,
+    html.theme-night .dim-pss,
+    html.theme-night .dim-ocir,
+    html.theme-night .dim-spin,
+    html.theme-night .dim-asrs,
+    html.theme-night .dim-ptsd,
+    html.theme-night .dim-cdrisc,
+    html.theme-night .dim-msibpd,
+    html.theme-night .dim-burnout,
+    html.theme-night .dim-ucla,
+    html.theme-night .dim-scoff,
+    html.theme-night .dim-sassv {
+      --accent-soft: rgba(72, 169, 163, 0.14);
+      --accent-border: rgba(255, 255, 255, 0.16);
+      --accent-text: #E6ECEB;
+    }
+    html.theme-night .dim-gad { --accent: #FBBF24; --accent-soft: rgba(251, 191, 36, 0.15); }
+    html.theme-night .dim-phq { --accent: #818CF8; --accent-soft: rgba(129, 140, 248, 0.16); }
+    html.theme-night .dim-mdq { --accent: #A78BFA; --accent-soft: rgba(167, 139, 250, 0.16); }
+    html.theme-night .dim-isi { --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, 0.15); }
+    html.theme-night .dim-phq15 { --accent: #2DD4BF; --accent-soft: rgba(45, 212, 191, 0.15); }
+    html.theme-night .dim-pss { --accent: #FB923C; --accent-soft: rgba(251, 146, 60, 0.15); }
+    html.theme-night .dim-ocir { --accent: #22D3EE; --accent-soft: rgba(34, 211, 238, 0.15); }
+    html.theme-night .dim-spin { --accent: #F472B6; --accent-soft: rgba(244, 114, 182, 0.15); }
+    html.theme-night .dim-asrs { --accent: #FACC15; --accent-soft: rgba(250, 204, 21, 0.15); }
+    html.theme-night .dim-ptsd { --accent: #F87171; --accent-soft: rgba(248, 113, 113, 0.15); }
+    html.theme-night .dim-cdrisc { --accent: #34D399; --accent-soft: rgba(52, 211, 153, 0.15); }
+    html.theme-night .dim-msibpd { --accent: #C084FC; --accent-soft: rgba(192, 132, 252, 0.15); }
+    html.theme-night .dim-burnout { --accent: #F59E0B; --accent-soft: rgba(245, 158, 11, 0.15); }
+    html.theme-night .dim-ucla { --accent: #60A5FA; --accent-soft: rgba(96, 165, 250, 0.15); }
+    html.theme-night .dim-scoff { --accent: #FB7185; --accent-soft: rgba(251, 113, 133, 0.15); }
+    html.theme-night .dim-sassv { --accent: #818CF8; --accent-soft: rgba(129, 140, 248, 0.15); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button, label.module-card, summary {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(42, 123, 118, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .toggle-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toggle-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(42, 123, 118, 0.22);
+      font-weight: 500;
+    }
+
+    /* Main 4-tab nav */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .main-nav.hidden {
+      display: none;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.24s ease-out; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Welcome View */
+    .hero { margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.38rem, 3vw, 1.82rem); line-height: 1.3; }
+    .hero p { margin: 0; color: var(--text-secondary); font-size: 0.94rem; }
+
+    .notice-banner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .notice-banner svg { flex-shrink: 0; margin-top: 2px; color: var(--primary); }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .preset-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+    .preset-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .btn-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .group-block { margin-bottom: 20px; }
+    .group-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .group-title span.sub { font-weight: 400; font-size: 0.8rem; color: var(--text-muted); }
+
+    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .module-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+      text-align: left;
+      user-select: none;
+    }
+    .module-card:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .module-card input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
+    .module-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 70%);
+    }
+
+    .module-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dim-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .check-circle {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      flex-shrink: 0;
+      background: var(--surface);
+      color: #FFF;
+      font-size: 0.75rem;
+    }
+    .module-card.selected .check-circle { background: var(--accent); border-color: var(--accent); }
+    .module-title { font-size: 0.96rem; font-weight: 700; color: var(--text); margin: 0; }
+    .module-desc { font-size: 0.81rem; color: var(--text-secondary); margin: 0; flex: 1; }
+    .module-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .start-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .start-summary { font-size: 0.9rem; color: var(--text-secondary); }
+    .start-summary strong { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition), opacity var(--transition);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-soft); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 8px 12px; }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-soft); color: var(--text); }
+    .btn-danger-soft { background: var(--crisis-soft); border-color: var(--crisis-border); color: var(--crisis); }
+
+    /* Quiz View */
+    .quiz-header { margin-bottom: 18px; }
+    .quiz-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .quiz-step-text { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
+    .quiz-step-text strong { color: var(--text); font-size: 1.02rem; }
+    .progress-track { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease, background-color 0.25s ease; }
+
+    .timeframe-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 0.87rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      flex-wrap: wrap;
+    }
+
+    .question-text { font-size: clamp(1.08rem, 2.5vw, 1.28rem); font-weight: 700; line-height: 1.5; margin: 0 0 8px; color: var(--text); }
+    .question-subhint { font-size: 0.84rem; color: var(--text-muted); margin: 0 0 18px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 17px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .option-btn:hover { border-color: var(--border-strong); background: var(--surface-soft); }
+    .option-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .option-left { display: flex; align-items: center; gap: 12px; }
+    .option-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .option-key { background: var(--accent); border-color: var(--accent); color: #FFF; }
+    .option-label { font-size: 0.94rem; font-weight: 500; }
+    .option-sub { font-size: 0.78rem; color: var(--text-muted); flex-shrink: 0; }
+
+    .safety-inline-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--crisis-soft);
+      border: 1px solid var(--crisis-border);
+      color: var(--crisis-text);
+      font-size: 0.89rem;
+    }
+    .safety-inline-box.show { display: block; animation: fadeUp 0.25s ease-out; }
+    .safety-inline-box strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .auto-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text-secondary); cursor: pointer; user-select: none; }
+    .auto-toggle input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+    .module-nav-panel { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .module-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mod-tab {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .mod-tab.done { background: var(--primary-soft); border-color: rgba(42, 123, 118, 0.35); color: var(--primary); }
+    .mod-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .dot-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .q-dot.answered { background: var(--primary-soft); border-color: rgba(42, 123, 118, 0.35); color: var(--primary); }
+    .q-dot.current { border-color: var(--text); background: var(--text); color: var(--bg); }
+
+    /* Report View */
+    .report-stack { display: flex; flex-direction: column; gap: 18px; }
+    .crisis-card {
+      background: var(--crisis-soft);
+      border: 1.5px solid var(--crisis-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      color: var(--crisis-text);
+    }
+    .crisis-card h2 { margin: 0 0 8px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; color: var(--crisis); }
+    .crisis-card p { margin: 0 0 12px; font-size: 0.91rem; }
+    .hotline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hotline-item { background: var(--surface); border: 1px solid var(--crisis-border); border-radius: 12px; padding: 10px 14px; font-size: 0.85rem; }
+    .hotline-item strong { display: block; color: var(--crisis); font-size: 0.95rem; }
+
+    .report-header-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .report-header-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .report-header-card p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+    .report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .summary-table-card h2 { margin: 0 0 4px; font-size: 1.12rem; }
+    .summary-table-sub { margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .summary-box {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 13px 15px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-box-title { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+    .summary-kv { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.81rem; }
+    .summary-kv span.k { color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .summary-kv .level-pill { text-align: right; white-space: nowrap; }
+    .summary-note { margin: 12px 0 0; font-size: 0.79rem; color: var(--text-muted); }
+
+    .radar-card { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: center; }
+    .radar-wrap { display: flex; justify-content: center; align-items: center; }
+    .radar-wrap svg { max-width: 100%; height: auto; }
+    .radar-legend { display: flex; flex-direction: column; gap: 8px; }
+    .radar-legend h3 { margin: 0 0 2px; font-size: 1.05rem; }
+    .radar-legend p { margin: 0 0 4px; font-size: 0.85rem; color: var(--text-secondary); }
+
+    .bar-overview-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .bar-overview-row { display: grid; grid-template-columns: 165px 1fr 125px; align-items: center; gap: 12px; font-size: 0.84rem; }
+    .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+
+    .mini-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .result-card { border-left: 5px solid var(--accent); }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .result-title-wrap h2 { margin: 4px 0 2px; font-size: 1.14rem; }
+    .result-title-wrap .scale-name { font-size: 0.81rem; color: var(--text-muted); }
+    .score-box { text-align: right; }
+    .score-big { font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+    .score-big span.denom { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); }
+
+    .level-pill { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .level-ok { background: var(--ok-soft); color: var(--ok); }
+    .level-mild { background: var(--warn-soft); color: var(--warn); }
+    .level-mod { background: var(--mod-soft); color: var(--mod-text); }
+    .level-high { background: var(--high-soft); color: var(--high); }
+
+    .severity-meter { display: flex; gap: 4px; margin: 10px 0 12px; height: 10px; }
+    .meter-seg { flex: 1; background: var(--border); border-radius: 999px; }
+    .meter-seg.active.ok { background: #10B981; }
+    .meter-seg.active.mild { background: #F59E0B; }
+    .meter-seg.active.mod { background: #F97316; }
+    .meter-seg.active.high { background: #EF4444; }
+
+    .mdq-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 12px; }
+    .mdq-metric-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 0.83rem; }
+    .mdq-metric-box span.k { display: block; color: var(--text-muted); font-size: 0.76rem; }
+    .mdq-metric-box strong { font-size: 0.95rem; color: var(--text); }
+
+    .diagnosis-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .diag-cell { display: flex; flex-direction: column; gap: 4px; }
+    .diag-cell.full { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .diag-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .diag-value { font-size: 0.93rem; font-weight: 700; color: var(--text); }
+    .diag-text { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .symptom-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .symptom-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .result-body { font-size: 0.9rem; color: var(--text-secondary); }
+    .result-body p { margin: 0 0 10px; }
+    .advice-list { margin: 8px 0 0; padding-left: 18px; }
+    .advice-list li { margin-bottom: 5px; }
+
+    .cross-card { background: var(--surface-soft); border: 1px solid var(--border-strong); }
+    .cross-item { padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); margin-top: 10px; font-size: 0.88rem; }
+    .cross-item.alert { border-color: rgba(124, 58, 237, 0.35); background: var(--primary-soft); }
+    .cross-item strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    details.breakdown-card summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details.breakdown-card summary::-webkit-details-marker { display: none; }
+    .breakdown-group { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .breakdown-group h3 { margin: 0 0 10px; font-size: 0.94rem; }
+    .breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .breakdown-table th, .breakdown-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .breakdown-table th { color: var(--text-muted); font-weight: 600; width: 44px; }
+    .breakdown-table td.ans { width: 145px; font-weight: 600; color: var(--primary); text-align: right; }
+
+    /* Relief Cabin View */
+    .relief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .breath-orb-wrap {
+      width: 196px;
+      height: 196px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .breath-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed var(--border-strong);
+      opacity: 0.7;
+    }
+
+    .breath-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(72, 169, 163, 0.9), rgba(42, 123, 118, 0.95));
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 12px var(--primary-soft);
+      transform: scale(1);
+      transition: transform 0.8s ease-in-out, box-shadow 0.8s ease-in-out;
+    }
+
+    .breath-orb-phase { font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
+    .breath-orb-sec { font-size: 1.45rem; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .grounding-step-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .grounding-dots {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .g-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .g-dot.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* Checkin View */
+    .checkin-stack { display: flex; flex-direction: column; gap: 18px; }
+    .mood-picker {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+    .mood-btn {
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      transition: all var(--transition);
+    }
+    .mood-btn strong { font-size: 0.92rem; }
+    .mood-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 14px; }
+    .tag-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+    .tag-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 0;
+    }
+
+    .chart-scroll-hint {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    /* History View */
+    .history-stack { display: flex; flex-direction: column; gap: 18px; }
+    .history-record-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-record-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .history-metric-pill {
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .footer-disclaimer {
+      margin-top: 24px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .module-grid { grid-template-columns: repeat(2, 1fr); }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .relief-grid { grid-template-columns: 1fr; }
+      .main-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 14px 12px calc(98px + env(safe-area-inset-bottom));
+      }
+      .topbar { gap: 8px; margin-bottom: 12px; }
+      .brand-title { font-size: 0.98rem; }
+      .brand-sub { font-size: 0.74rem; }
+      .privacy-pill { display: none; }
+      .toggle-pill { padding: 6px 10px; font-size: 0.76rem; min-height: 34px; }
+
+      /* Mobile bottom fixed TabBar */
+      .main-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 120;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+      }
+      .nav-tab {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 4px;
+        min-height: 48px;
+        font-size: 0.72rem;
+        border-radius: 10px;
+      }
+      .nav-tab .nav-ico { font-size: 1.08rem; line-height: 1.1; }
+
+      .card { padding: 18px 14px; border-radius: 16px; }
+      .module-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .diagnosis-panel { grid-template-columns: 1fr; }
+      .radar-card { grid-template-columns: 1fr; }
+      .hotline-grid { grid-template-columns: 1fr; }
+      .mdq-metrics { grid-template-columns: 1fr; }
+      .bar-overview-row { grid-template-columns: 1fr; gap: 4px; }
+      .mood-picker { grid-template-columns: repeat(4, 1fr); }
+      .score-box { text-align: left; }
+
+      .preset-bar { padding: 10px 12px; }
+      .preset-btns {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        padding-bottom: 4px;
+      }
+      .preset-btns .btn-chip { flex-shrink: 0; }
+
+      .start-bar {
+        position: sticky;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        background: var(--surface);
+        padding: 12px 14px;
+        margin-top: 8px;
+        border-radius: 14px;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow);
+        z-index: 20;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      #btn-start { width: 100%; min-height: 46px; }
+
+      /* Quiz mobile touch ergonomics */
+      .option-btn { min-height: 52px; padding: 12px 14px; }
+      .quiz-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+      .nav-actions { width: 100%; margin-left: 0; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; }
+      .nav-actions .btn { min-height: 44px; padding: 10px 12px; }
+      .module-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .module-tabs .mod-tab { flex-shrink: 0; }
+
+      /* Report mobile layout */
+      .report-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      #btn-save-history { grid-column: 1 / -1; min-height: 44px; }
+      .breakdown-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .breakdown-table th, .breakdown-table td { border-bottom: 0; padding: 2px 6px; }
+      .breakdown-table th { width: auto; }
+      .breakdown-table td { flex: 1; min-width: 75%; }
+      .breakdown-table td.ans { width: 100%; text-align: right; margin-top: 4px; }
+
+      /* Relief & Check-in mobile */
+      .breath-orb-wrap { width: 176px; height: 176px; }
+      .breath-orb { width: 96px; height: 96px; }
+      .text-input, input[type="date"], input[type="text"] { font-size: 16px; }
+      #btn-save-checkin { width: 100%; min-height: 46px; }
+      .chart-scroll-hint { display: block; }
+
+      .toast {
+        bottom: calc(82px + env(safe-area-inset-bottom));
+        max-width: 90vw;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .summary-kv { flex-wrap: wrap; gap: 4px; }
+      .summary-kv .level-pill { white-space: normal; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media print {
+      body, html.theme-night { background: #FFFFFF !important; color: #1E293B !important; }
+      .app-shell { max-width: 100%; padding: 0; }
+      .topbar-controls, .main-nav, .report-actions, .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #CBD5E1; break-inside: avoid; background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.35-9.33-8.66C.98 9.21 2.52 5.2 6.08 4.3A5.4 5.4 0 0 1 12 6.42a5.4 5.4 0 0 1 5.92-2.12c3.56.9 5.1 4.91 3.41 8.04C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">心理健康多维全景自评与照护工具</div>
+          <div class="brand-sub">16 大自评量表 · 随手减压舱 · 情绪睡眠微打卡 · 复测趋势对比</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="toggle-pill" id="btn-install-app" style="display:none">📲 安装应用</button>
+        <button type="button" class="toggle-pill" id="btn-toggle-night" aria-pressed="false" title="夜间低刺激暖色调护眼模式">🌙 深夜护眼</button>
+        <button type="button" class="toggle-pill" id="btn-toggle-font" aria-pressed="false" title="放大全局字号，阅读更轻松">A+ 大字模式</button>
+        <div class="privacy-pill" title="测评默认纯内存运算，仅在您主动点击保存或打卡时写入本机">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          本机离线运行
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav" id="main-nav" aria-label="主功能导航">
+      <button type="button" class="nav-tab active" data-tab="quiz-home"><span class="nav-ico" aria-hidden="true">📋</span><span class="nav-txt">心理测评</span></button>
+      <button type="button" class="nav-tab" data-tab="relief"><span class="nav-ico" aria-hidden="true">🌿</span><span class="nav-txt">减压舱</span></button>
+      <button type="button" class="nav-tab" data-tab="checkin"><span class="nav-ico" aria-hidden="true">🗓️</span><span class="nav-txt">情绪打卡</span></button>
+      <button type="button" class="nav-tab" data-tab="history"><span class="nav-ico" aria-hidden="true">📈</span><span class="nav-txt">复测趋势</span></button>
+    </nav>
+
+    <!-- View 1: Welcome & Scale Selection -->
+    <section id="view-welcome" class="view active card" aria-labelledby="welcome-heading">
+      <div class="hero">
+        <h1 id="welcome-heading">温和觉察当下的情绪、睡眠与生活节律</h1>
+        <p>本工具整合 <strong>16 套国际公开心理自评量表</strong>（涵盖情绪心境、睡眠躯体、专项筛查、心理韧性与细分生活维度），报告采用温和支持性语言解读困扰倾向与轻重程度，并支持随手减压、每日微打卡与复测趋势追踪。</p>
+      </div>
+
+      <div class="notice-banner" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <div>
+          <strong>测评前须知：</strong>自评结果仅用于自我觉察与就医沟通参考，<strong>不能替代精神科医生或心理专业人士的面诊诊断</strong>。测评作答默认仅在内存中即时计算；只有当您主动点击「保存到本机复测记录」或提交微打卡时，才会存储在当前浏览器本机中。
+        </div>
+      </div>
+
+      <div class="preset-bar">
+        <span class="preset-label">快捷选套：</span>
+        <div class="preset-btns">
+          <button type="button" class="btn-chip" data-preset="all">全选全部（16项 · 147题）</button>
+          <button type="button" class="btn-chip" data-preset="core3">核心心境（焦虑/抑郁/双相）</button>
+          <button type="button" class="btn-chip" data-preset="core6">核心 + 睡眠躯体压力（6项）</button>
+          <button type="button" class="btn-chip" data-preset="life5">细分生活与自我探索（5项）</button>
+          <button type="button" class="btn-chip" data-preset="none">清空重选</button>
+        </div>
+      </div>
+
+      <div id="module-selector">
+        <div class="group-block">
+          <h2 class="group-title">一、核心情绪与心境维度 <span class="sub">（焦虑、抑郁与双相情绪波动）</span></h2>
+          <div class="module-grid">
+            <label class="module-card dim-gad selected" data-dim="gad">
+              <input type="checkbox" value="gad" checked />
+              <div class="module-top"><span class="dim-badge dim-gad">焦虑 · GAD-7</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">广泛性焦虑自评</h3>
+              <p class="module-desc">评估过去两周紧张、控制不住担忧、难以放松等焦虑体验。</p>
+              <div class="module-meta"><span>7 题</span><span>约 1–2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-phq selected" data-dim="phq">
+              <input type="checkbox" value="phq" checked />
+              <div class="module-top"><span class="dim-badge dim-phq">抑郁 · PHQ-9</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">抑郁状态自评</h3>
+              <p class="module-desc">评估过去两周情绪低落、兴趣减退、睡眠精力与自我评价。</p>
+              <div class="module-meta"><span>9 题</span><span>约 2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-mdq selected" data-dim="mdq">
+              <input type="checkbox" value="mdq" checked />
+              <div class="module-top"><span class="dim-badge dim-mdq">双相 · MDQ</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">心境障碍（双相）筛查</h3>
+              <p class="module-desc">回顾过往是否曾出现精力亢奋、睡眠锐减、思维奔逸等高涨期。</p>
+              <div class="module-meta"><span>15 题</span><span>约 2–3 分钟</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <h2 class="group-title">二、睡眠、躯体化与压力负荷 <span class="sub">（识别失眠节律、心身反应与过劳应激）</span></h2>
+          <div class="module-grid">
+            <label class="module-card dim-isi selected" data-dim="isi">
+              <input type="checkbox" value="isi" checked />
+              <div class="module-top"><span class="dim-badge dim-isi">失眠 · ISI</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">失眠严重指数</h3>
+              <p class="module-desc">评估入睡困难、易醒早醒、睡眠满意度与白天疲惫影响。</p>
+              <div class="module-meta"><span>7 题</span><span>约 1–2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-phq15 selected" data-dim="phq15">
+              <input type="checkbox" value="phq15" checked />
+              <div class="module-top"><span class="dim-badge dim-phq15">躯体 · PHQ-15</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">躯体化症状自评</h3>
+              <p class="module-desc">评估头痛、心悸、肠胃不适、乏力等常见心身躯体症状负荷。</p>
+              <div class="module-meta"><span>15 题</span><span>约 2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-pss selected" data-dim="pss">
+              <input type="checkbox" value="pss" checked />
+              <div class="module-top"><span class="dim-badge dim-pss">压力 · PSS-10</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">感知压力量表</h3>
+              <p class="module-desc">评估近一个月内的失控感、紧张过载感与压力应对掌控度。</p>
+              <div class="module-meta"><span>10 题</span><span>约 2 分钟</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <h2 class="group-title">三、专项筛查与正向恢复力 <span class="sub">（强迫、社交焦虑、ADHD、创伤应激及心理韧性）</span></h2>
+          <div class="module-grid">
+            <label class="module-card dim-ocir selected" data-dim="ocir">
+              <input type="checkbox" value="ocir" checked />
+              <div class="module-top"><span class="dim-badge dim-ocir">强迫 · OCI-R</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">强迫症状自评</h3>
+              <p class="module-desc">评估反复检查、清洗、排序对称、储藏及侵入性反复念头。</p>
+              <div class="module-meta"><span>18 题</span><span>约 3 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-spin selected" data-dim="spin">
+              <input type="checkbox" value="spin" checked />
+              <div class="module-top"><span class="dim-badge dim-spin">社交 · Mini-SPIN</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">社交焦虑快速筛查</h3>
+              <p class="module-desc">评估对他人评价敏感、害怕出丑尴尬及社交场合回避倾向。</p>
+              <div class="module-meta"><span>3 题</span><span>约 30 秒</span></div>
+            </label>
+
+            <label class="module-card dim-asrs selected" data-dim="asrs">
+              <input type="checkbox" value="asrs" checked />
+              <div class="module-top"><span class="dim-badge dim-asrs">注意 · ASRS-6</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">成人 ADHD 初筛</h3>
+              <p class="module-desc">排查注意力涣散、严重拖延、健忘及静坐不安（辅助鉴别双相）。</p>
+              <div class="module-meta"><span>6 题</span><span>约 1 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-ptsd selected" data-dim="ptsd">
+              <input type="checkbox" value="ptsd" checked />
+              <div class="module-top"><span class="dim-badge dim-ptsd">创伤 · PC-PTSD-5</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">创伤后应激初筛</h3>
+              <p class="module-desc">筛查重大打击后的闪回噩梦、刻意回避、高度警觉与自责麻木。</p>
+              <div class="module-meta"><span>5 题</span><span>约 1 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-cdrisc selected" data-dim="cdrisc">
+              <input type="checkbox" value="cdrisc" checked />
+              <div class="module-top"><span class="dim-badge dim-cdrisc">正向 · CD-RISC-10</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">心理韧性评估</h3>
+              <p class="module-desc">评估面对逆境与变化时的适应弹性、专注抗压与自我复原力。</p>
+              <div class="module-meta"><span>10 题</span><span>约 2 分钟</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="group-block">
+          <h2 class="group-title">四、细分生活与自我探索维度 <span class="sub">（新增：情绪敏感、倦怠、孤独感、饮食困扰、手机熬夜依赖）</span></h2>
+          <div class="module-grid">
+            <label class="module-card dim-msibpd selected" data-dim="msibpd">
+              <input type="checkbox" value="msibpd" checked />
+              <div class="module-top"><span class="dim-badge dim-msibpd">敏感 · MSI-BPD</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">情绪波动与人际敏感</h3>
+              <p class="module-desc">排查情绪骤起骤落、怕被抛弃、空虚感与冲动反应（辅助鉴别双相）。</p>
+              <div class="module-meta"><span>10 题</span><span>约 1–2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-burnout selected" data-dim="burnout">
+              <input type="checkbox" value="burnout" checked />
+              <div class="module-top"><span class="dim-badge dim-burnout">倦怠 · Burnout-9</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">职业 / 学业倦怠自评</h3>
+              <p class="module-desc">从情绪耗竭、麻木疏离、低成就感三方面评估长期工作学业过劳。</p>
+              <div class="module-meta"><span>9 题</span><span>约 1–2 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-ucla selected" data-dim="ucla">
+              <input type="checkbox" value="ucla" checked />
+              <div class="module-top"><span class="dim-badge dim-ucla">孤独 · UCLA-8</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">主观孤独感评估</h3>
+              <p class="module-desc">评估缺乏陪伴感、被孤立感与人际联结满足度（含反向计分）。</p>
+              <div class="module-meta"><span>8 题</span><span>约 1 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-scoff selected" data-dim="scoff">
+              <input type="checkbox" value="scoff" checked />
+              <div class="module-top"><span class="dim-badge dim-scoff">饮食 · SCOFF</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">饮食困扰快速初筛</h3>
+              <p class="module-desc">排查情绪性进食失控感、催吐行为及对体重体型的过度担忧。</p>
+              <div class="module-meta"><span>5 题</span><span>约 1 分钟</span></div>
+            </label>
+
+            <label class="module-card dim-sassv selected" data-dim="sassv">
+              <input type="checkbox" value="sassv" checked />
+              <div class="module-top"><span class="dim-badge dim-sassv">数字 · SAS-SV</span><span class="check-circle" aria-hidden="true">✓</span></div>
+              <h3 class="module-title">手机与熬夜依赖自评</h3>
+              <p class="module-desc">评估睡前刷手机停不下来、消息焦虑及对睡眠和专注的影响。</p>
+              <div class="module-meta"><span>10 题</span><span>约 1–2 分钟</span></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-bar">
+        <div class="start-summary" id="start-summary"></div>
+        <button type="button" class="btn btn-primary" id="btn-start">
+          开始测评
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- View 2: Quiz -->
+    <section id="view-quiz" class="view card" aria-labelledby="quiz-question-text">
+      <div class="quiz-header">
+        <div class="quiz-meta-row">
+          <span class="dim-badge dim-gad" id="quiz-dim-badge">维度</span>
+          <div class="quiz-step-text">
+            总进度 第 <strong id="quiz-current-num">1</strong> / <span id="quiz-total-num">147</span> 题
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="timeframe-bar dim-gad" id="quiz-timeframe-bar">
+        <strong id="quiz-timeframe-title">时间范围</strong>
+        <span id="quiz-timeframe-desc">引导语</span>
+      </div>
+
+      <h2 class="question-text" id="quiz-question-text">题目加载中…</h2>
+      <p class="question-subhint" id="quiz-question-subhint"></p>
+
+      <div class="options-list" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+      <div class="safety-inline-box" id="safety-inline-box" role="alert">
+        <strong>您并不孤单，有人愿意倾听和陪伴您</strong>
+        如果您近期出现伤害自己的念头或冲动，请先停下来照顾好自己的安全，联系信任的亲友，或拨打全国统一心理援助热线 <strong>12356</strong>（免费/24小时）、希望24热线 <strong>400-161-9995</strong>。完成剩余题目后，报告顶部也会为您附上完整的专业求助渠道。
+      </div>
+
+      <div class="quiz-footer">
+        <label class="auto-toggle" title="选择选项后自动进入下一题（最后一题除外）">
+          <input type="checkbox" id="toggle-auto-next" checked />
+          选择后自动下一题
+        </label>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost" id="btn-quit">返回重选</button>
+          <button type="button" class="btn btn-secondary" id="btn-prev">上一题</button>
+          <button type="button" class="btn btn-primary" id="btn-next">下一题</button>
+        </div>
+      </div>
+
+      <div class="module-nav-panel">
+        <div class="module-tabs" id="quiz-module-tabs" aria-label="模块快捷切换"></div>
+        <div class="dot-nav" id="quiz-dot-nav" aria-label="当前模块题号导航"></div>
+      </div>
+    </section>
+
+    <!-- View 3: Report -->
+    <section id="view-report" class="view" aria-labelledby="report-heading">
+      <div class="report-stack" id="report-stack"></div>
+    </section>
+
+    <!-- View 4: Relief Cabin -->
+    <section id="view-relief" class="view" aria-labelledby="relief-heading">
+      <div class="relief-grid">
+        <div class="card">
+          <h1 id="relief-heading" style="margin:0 0 6px;font-size:1.25rem;">🌬️ 呼吸引导放松练习</h1>
+          <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-secondary);">当感到心慌、胸闷或睡前思绪停不下来时，跟随圆环节奏放慢呼吸，帮助副交感神经启动平复信号。</p>
+
+          <div class="mode-pills" id="breath-mode-pills">
+            <button type="button" class="btn-chip active" data-bmode="478" style="border-color:var(--primary);color:var(--primary);background:var(--primary-soft)">4-7-8 助眠放松</button>
+            <button type="button" class="btn-chip" data-bmode="box">4-4-4-4 箱式平复</button>
+            <button type="button" class="btn-chip" data-bmode="46">4-6 柔和减压</button>
+          </div>
+
+          <div class="breath-stage">
+            <div class="breath-orb-wrap">
+              <div class="breath-ring-outer" aria-hidden="true"></div>
+              <div class="breath-orb" id="breath-orb">
+                <div class="breath-orb-phase" id="breath-phase">准备就绪</div>
+                <div class="breath-orb-sec" id="breath-sec">—</div>
+              </div>
+            </div>
+            <div style="font-size:0.86rem;color:var(--text-muted);" id="breath-hint">选择一种呼吸节律，点击「开始引导」跟随呼吸</div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-primary" id="btn-breath-toggle">开始引导</button>
+              <button type="button" class="btn btn-secondary" id="btn-breath-reset">重置</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 6px;font-size:1.25rem;">🧭 5-4-3-2-1 感官着陆练习</h2>
+          <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-secondary);">如果思绪陷入反复担忧或觉得有些抽离，通过依次调动五种感官，把自己温柔地带回当下安全的物理空间。</p>
+
+          <div id="grounding-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 5: Daily Check-in -->
+    <section id="view-checkin" class="view checkin-stack" aria-labelledby="checkin-heading">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h1 id="checkin-heading" style="margin:0 0 4px;font-size:1.3rem;">🗓️ 每日情绪与睡眠微打卡</h1>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">花 10 秒记录今天的情绪起伏与睡眠时长（数据仅存于您的当前浏览器本机，可随时导出或清空）。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="btn-export-checkins">导出记录</button>
+            <button type="button" class="btn btn-danger-soft" id="btn-clear-checkins">清空打卡</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;">
+          <div>
+            <label for="checkin-date" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">打卡日期（同日将更新覆盖）</label>
+            <input type="date" id="checkin-date" class="text-input" />
+          </div>
+          <div>
+            <label for="checkin-sleep" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">昨晚睡眠时长：<strong id="checkin-sleep-val" style="color:var(--primary)">7.5 小时</strong></label>
+            <input type="range" id="checkin-sleep" min="0" max="14" step="0.5" value="7.5" style="width:100%;accent-color:var(--primary);margin-top:8px;" />
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem;font-weight:600;">今日情绪温度（-3 非常低落 ↔ 0 平稳 ↔ +3 精力极度高涨/烦躁）</div>
+        <div class="mood-picker" id="checkin-mood-picker">
+          <button type="button" class="mood-btn" data-mood="-3"><strong>-3</strong><span>很低落</span></button>
+          <button type="button" class="mood-btn" data-mood="-2"><strong>-2</strong><span>较沮丧</span></button>
+          <button type="button" class="mood-btn" data-mood="-1"><strong>-1</strong><span>略低沉</span></button>
+          <button type="button" class="mood-btn selected" data-mood="0"><strong>0</strong><span>平稳</span></button>
+          <button type="button" class="mood-btn" data-mood="1"><strong>+1</strong><span>愉悦轻快</span></button>
+          <button type="button" class="mood-btn" data-mood="2"><strong>+2</strong><span>明显亢奋</span></button>
+          <button type="button" class="mood-btn" data-mood="3"><strong>+3</strong><span>高涨/极躁</span></button>
+        </div>
+
+        <div style="font-size:0.84rem;font-weight:600;">状态标签（可多选）</div>
+        <div class="tag-cloud" id="checkin-tags">
+          <button type="button" class="tag-btn" data-tag="睡得好">睡得好</button>
+          <button type="button" class="tag-btn" data-tag="入睡困难">入睡困难</button>
+          <button type="button" class="tag-btn" data-tag="早醒">早醒</button>
+          <button type="button" class="tag-btn" data-tag="思绪飞快">思绪飞快</button>
+          <button type="button" class="tag-btn" data-tag="疲惫无力">疲惫无力</button>
+          <button type="button" class="tag-btn" data-tag="运动/晒太阳">运动/晒太阳</button>
+          <button type="button" class="tag-btn" data-tag="压力较大">压力较大</button>
+          <button type="button" class="tag-btn" data-tag="心情松弛">心情松弛</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="checkin-note" class="text-input" placeholder="一句话备忘（选填，例如：昨晚熬夜刷手机、今天出去散了步…）" style="flex:1;min-width:220px;" />
+          <button type="button" class="btn btn-primary" id="btn-save-checkin">保存今日打卡</button>
+        </div>
+      </div>
+
+      <div class="card" id="checkin-chart-card"></div>
+      <div class="card" id="checkin-list-card"></div>
+    </section>
+
+    <!-- View 6: Re-test History & Trend -->
+    <section id="view-history" class="view history-stack" aria-labelledby="history-heading">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h1 id="history-heading" style="margin:0 0 4px;font-size:1.3rem;">📈 本机复测记录与趋势对比</h1>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">只有在测评报告页主动点击「保存到本机复测记录」的测评才会被收录在这里，方便每隔 1–2 周对比自己的情绪变化曲线。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="btn-export-history">导出备份</button>
+            <button type="button" class="btn btn-danger-soft" id="btn-clear-history">清空记录</button>
+          </div>
+        </div>
+      </div>
+      <div id="history-content-area"></div>
+    </section>
+
+    <div class="footer-disclaimer">
+      <strong>心理援助资源与医学免责声明：</strong><br />
+      1. 本工具整合 16 套国际公开心理自评量表标准在浏览器本地运行，仅作自我觉察与心理健康参考，<strong>不构成任何临床诊断或处方用药依据</strong>。<br />
+      2. 若多个维度提示达初筛参考线或明显偏高，建议前往正规医院精神心理科 / 心身医学科，或寻求注册心理咨询师的专业面诊评估。<br />
+      3. 24 小时免费心理援助：全国统一心理援助热线 <strong>12356</strong> ｜ 希望24生命危机干预热线 <strong>400-161-9995</strong> ｜ 北京心理危机研究与干预中心 <strong>010-82951332</strong> ｜ 紧急医疗救助 <strong>120</strong>。
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        theme: 'mh_pref_theme',
+        font: 'mh_pref_font',
+        checkins: 'mh_daily_checkins_v1',
+        history: 'mh_assessment_history_v1'
+      };
+
+      const LIKERT_4 = [
+        { value: 0, label: '完全没有', sub: '0 分' },
+        { value: 1, label: '有几天', sub: '1 分' },
+        { value: 2, label: '一半以上时间', sub: '2 分' },
+        { value: 3, label: '几乎每天', sub: '3 分' }
+      ];
+
+      const UCLA_FREQ_4 = [
+        { value: 0, label: '从不', sub: '0 分' },
+        { value: 1, label: '很少', sub: '1 分' },
+        { value: 2, label: '有时', sub: '2 分' },
+        { value: 3, label: '经常', sub: '3 分' }
+      ];
+
+      const YES_NO = [
+        { value: 1, label: '是', sub: '符合/有过' },
+        { value: 0, label: '否', sub: '不符合/没有' }
+      ];
+
+      const MDQ_IMPACT = [
+        { value: 0, label: '没有问题', sub: '未造成影响' },
+        { value: 1, label: '轻微问题', sub: '略有不适但不影响正常生活' },
+        { value: 2, label: '中度问题', sub: '已影响到学习、工作或人际关系' },
+        { value: 3, label: '严重问题', sub: '造成明显痛苦或严重生活功能受损' }
+      ];
+
+      const ISI_SEVERITY_3 = [
+        { value: 0, label: '完全没有', sub: '0 分' },
+        { value: 1, label: '轻度', sub: '1 分' },
+        { value: 2, label: '中度', sub: '2 分' },
+        { value: 3, label: '重度', sub: '3 分' },
+        { value: 4, label: '极重度', sub: '4 分' }
+      ];
+
+      const ISI_SATISFACTION = [
+        { value: 0, label: '很满意', sub: '0 分' },
+        { value: 1, label: '满意', sub: '1 分' },
+        { value: 2, label: '一般', sub: '2 分' },
+        { value: 3, label: '不满意', sub: '3 分' },
+        { value: 4, label: '很不满意', sub: '4 分' }
+      ];
+
+      const ISI_DEGREE = [
+        { value: 0, label: '完全没有影响 / 担心', sub: '0 分' },
+        { value: 1, label: '轻微', sub: '1 分' },
+        { value: 2, label: '比较明显', sub: '2 分' },
+        { value: 3, label: '非常明显', sub: '3 分' },
+        { value: 4, label: '极为严重', sub: '4 分' }
+      ];
+
+      const SOMATIC_3 = [
+        { value: 0, label: '完全没有困扰', sub: '0 分' },
+        { value: 1, label: '有一点困扰', sub: '1 分' },
+        { value: 2, label: '困扰很严重', sub: '2 分' }
+      ];
+
+      const FREQ_5 = [
+        { value: 0, label: '从不', sub: '0 分' },
+        { value: 1, label: '偶尔（很少）', sub: '1 分' },
+        { value: 2, label: '有时', sub: '2 分' },
+        { value: 3, label: '经常', sub: '3 分' },
+        { value: 4, label: '总是 / 非常频繁', sub: '4 分' }
+      ];
+
+      const DISTRESS_5 = [
+        { value: 0, label: '完全没有困扰', sub: '0 分' },
+        { value: 1, label: '有一点困扰', sub: '1 分' },
+        { value: 2, label: '中等程度困扰', sub: '2 分' },
+        { value: 3, label: '比较严重困扰', sub: '3 分' },
+        { value: 4, label: '极其严重困扰', sub: '4 分' }
+      ];
+
+      const MATCH_5 = [
+        { value: 0, label: '完全不符合', sub: '0 分' },
+        { value: 1, label: '较少符合', sub: '1 分' },
+        { value: 2, label: '一定程度符合', sub: '2 分' },
+        { value: 3, label: '非常符合', sub: '3 分' },
+        { value: 4, label: '极度 / 几乎总是符合', sub: '4 分' }
+      ];
+
+      const AGREE_6 = [
+        { value: 1, label: '非常不同意', sub: '1 分' },
+        { value: 2, label: '不同意', sub: '2 分' },
+        { value: 3, label: '有点不同意', sub: '3 分' },
+        { value: 4, label: '有点同意', sub: '4 分' },
+        { value: 5, label: '同意', sub: '5 分' },
+        { value: 6, label: '非常同意', sub: '6 分' }
+      ];
+
+      const DIM_ORDER = [
+        'gad', 'phq', 'mdq',
+        'isi', 'phq15', 'pss',
+        'ocir', 'spin', 'asrs', 'ptsd', 'cdrisc',
+        'msibpd', 'burnout', 'ucla', 'scoff', 'sassv'
+      ];
+
+      const SCALES = {
+        gad: {
+          id: 'gad', shortName: '焦虑 GAD-7', name: '焦虑维度 · GAD-7', fullName: '广泛性焦虑量表（GAD-7）',
+          conditionName: '焦虑障碍（焦虑症）', timeframeTitle: '时间范围：过去两周内', timeframeDesc: '有多少天您受到以下问题的困扰？', color: '#D97706',
+          questions: [
+            { id: 'gad_1', tag: '紧张急切', text: '感觉紧张、焦虑或急切', options: LIKERT_4 },
+            { id: 'gad_2', tag: '难以控制担忧', text: '不能停止或无法控制担忧', options: LIKERT_4 },
+            { id: 'gad_3', tag: '过度担忧', text: '对各种各样的事情担忧过多', options: LIKERT_4 },
+            { id: 'gad_4', tag: '难以放松', text: '很难放松下来', options: LIKERT_4 },
+            { id: 'gad_5', tag: '坐立不安', text: '由于不安而无法静坐', options: LIKERT_4 },
+            { id: 'gad_6', tag: '容易烦躁', text: '变得容易烦恼或急躁', options: LIKERT_4 },
+            { id: 'gad_7', tag: '害怕坏事发生', text: '感到似乎将有可怕的事情发生而害怕', options: LIKERT_4 }
+          ]
+        },
+        phq: {
+          id: 'phq', shortName: '抑郁 PHQ-9', name: '抑郁维度 · PHQ-9', fullName: '患者健康问卷抑郁量表（PHQ-9）',
+          conditionName: '抑郁障碍（抑郁症）', timeframeTitle: '时间范围：过去两周内', timeframeDesc: '有多少天您受到以下问题的困扰？', color: '#4F46E5',
+          questions: [
+            { id: 'phq_1', tag: '兴趣减退', text: '做事时提不起劲或没有兴趣', options: LIKERT_4 },
+            { id: 'phq_2', tag: '情绪低落', text: '感到心情低落、沮丧或绝望', options: LIKERT_4 },
+            { id: 'phq_3', tag: '睡眠障碍', text: '入睡困难、睡不安稳或睡眠过多', options: LIKERT_4 },
+            { id: 'phq_4', tag: '疲倦乏力', text: '感觉疲倦或没有活力', options: LIKERT_4 },
+            { id: 'phq_5', tag: '食欲变化', text: '食欲不振或吃太多', options: LIKERT_4 },
+            { id: 'phq_6', tag: '自我否定', text: '觉得自己很糟，或觉得自己很失败，或让自己或家人失望', options: LIKERT_4 },
+            { id: 'phq_7', tag: '注意力下降', text: '对事物专注有困难，例如阅读或看视频时', options: LIKERT_4 },
+            { id: 'phq_8', tag: '动作迟缓或烦躁', text: '动作或说话速度缓慢到别人已经察觉，或正好相反——烦躁坐立不安、动来动去的情况更胜于平常', options: LIKERT_4 },
+            { id: 'phq_9', tag: '自伤或轻生念头', text: '有不如死掉或用某种方式伤害自己的念头', options: LIKERT_4, isSafetyItem: true }
+          ]
+        },
+        mdq: {
+          id: 'mdq', shortName: '双相 MDQ', name: '双相维度 · MDQ', fullName: '心境障碍问卷（MDQ 双相谱系筛查）',
+          conditionName: '双相情感障碍', timeframeTitle: '时间范围：回顾既往人生经历', timeframeDesc: '是否曾经有一段时期，您与平时的状态明显不同？', color: '#7C3AED',
+          questions: [
+            { id: 'mdq_1', tag: '过度兴奋', text: '曾有一段时期，您感觉非常好或非常兴奋，以至于别人认为您不像平时的自己，或兴奋到让您陷入麻烦？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_2', tag: '易怒冲突', text: '曾有一段时期，您变得非常容易发怒、暴躁，甚至对人大喊大叫或与人发生争执冲突？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_3', tag: '极度自信', text: '曾有一段时期，您比平时感到格外自信，甚至觉得自己无所不能？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_4', tag: '睡眠需求骤减', text: '曾有一段时期，您的睡眠时间比平时少得多（例如只睡 2–4 小时），但白天却并不觉得困倦或疲惫？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_5', tag: '语速加快/健谈', text: '曾有一段时期，您比平时健谈得多，或者说话速度明显加快、滔滔不绝？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_6', tag: '思维奔逸', text: '曾有一段时期，您脑海里思绪奔涌、想法一个接一个，怎么也停不下来？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_7', tag: '易分心', text: '曾有一段时期，您非常容易被周围的事物分散注意力，很难集中精力或坚持做完一件事？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_8', tag: '精力过剩', text: '曾有一段时期，您感觉自己比平时精力充沛得多，仿佛有用不完的能量？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_9', tag: '活动量骤增', text: '曾有一段时期，您比平时活跃得多，或在短时间内做了远超平时的大量事情？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_10', tag: '过度社交', text: '曾有一段时期，您比平时更加热衷社交或外向（例如半夜频繁联系朋友、突然热衷聚会）？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_11', tag: '亲密兴趣增强', text: '曾有一段时期，您对亲密关系或性方面的兴趣比平时明显增强？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_12', tag: '冒险鲁莽行为', text: '曾有一段时期，您做了一些对您而言不同寻常的事，或别人认为过度、鲁莽、冒风险的事？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_13', tag: '冲动消费', text: '曾有一段时期，您的花钱方式或冲动消费行为给自己或家人带来了困扰？', options: YES_NO, part: 'symptom' },
+            { id: 'mdq_14', text: '上述第 1–13 题中出现过的表现，是否有好几项是在「同一段时期内同时发生」的？', subhint: '提示：如果前面 13 题您全部选择了“否”，本题请选择“否”即可。', options: YES_NO, part: 'cluster' },
+            { id: 'mdq_15', text: '上述这些表现给您带来的困扰或生活影响（如工作、学习、家庭、财务或人际方面）有多严重？', subhint: '提示：若此前没有明显相关表现，请选择“没有问题”。', options: MDQ_IMPACT, part: 'impact' }
+          ]
+        },
+        isi: {
+          id: 'isi', shortName: '失眠 ISI', name: '睡眠维度 · ISI', fullName: '失眠严重程度指数（ISI）',
+          conditionName: '失眠障碍', timeframeTitle: '时间范围：过去两周内', timeframeDesc: '请根据您近两周的真实睡眠体验作答：', color: '#0284C7',
+          questions: [
+            { id: 'isi_1', tag: '入睡困难', text: '您目前“入睡困难”（躺在床上超过30分钟仍睡不着）的严重程度：', options: ISI_SEVERITY_3 },
+            { id: 'isi_2', tag: '睡眠维持困难/易醒', text: '您目前“半夜容易醒来且难以重新入睡”的严重程度：', options: ISI_SEVERITY_3 },
+            { id: 'isi_3', tag: '早醒', text: '您目前“比预期醒得太早且无法再睡”的严重程度：', options: ISI_SEVERITY_3 },
+            { id: 'isi_4', tag: '睡眠满意度下降', text: '您对目前的整体睡眠模式有多满意？', options: ISI_SATISFACTION },
+            { id: 'isi_5', tag: '影响日间功能', text: '您的睡眠问题在多大程度上干扰了白天的状态（如疲劳、情绪、专注力或记忆力）？', options: ISI_DEGREE },
+            { id: 'isi_6', tag: '影响被他人察觉', text: '他人（家人、同事等）能在多大程度上察觉到睡眠问题影响了您的生活质量？', options: ISI_DEGREE },
+            { id: 'isi_7', tag: '对失眠感到焦虑担忧', text: '您对目前的睡眠问题有多担心或苦恼？', options: ISI_DEGREE }
+          ]
+        },
+        phq15: {
+          id: 'phq15', shortName: '躯体 PHQ-15', name: '躯体化维度 · PHQ-15', fullName: '躯体症状群自评量表（PHQ-15）',
+          conditionName: '躯体化症状倾向', timeframeTitle: '时间范围：过去四周内', timeframeDesc: '您在多大程度上受到以下身体不适症状的困扰？', color: '#0D9488',
+          questions: [
+            { id: 'phq15_1', tag: '胃痛', text: '胃痛或上腹部疼痛', options: SOMATIC_3 },
+            { id: 'phq15_2', tag: '背痛', text: '背部疼痛', options: SOMATIC_3 },
+            { id: 'phq15_3', tag: '四肢关节痛', text: '手臂、腿部或关节疼痛（膝盖、髋部等）', options: SOMATIC_3 },
+            { id: 'phq15_4', tag: '经期痛或不适', text: '痛经或经期相关不适（男性或无月经者请选择“完全没有困扰”）', options: SOMATIC_3 },
+            { id: 'phq15_5', tag: '头痛', text: '头痛', options: SOMATIC_3 },
+            { id: 'phq15_6', tag: '胸痛', text: '胸痛或胸部紧缩感', options: SOMATIC_3 },
+            { id: 'phq15_7', tag: '头晕', text: '头晕、头重脚轻', options: SOMATIC_3 },
+            { id: 'phq15_8', tag: '晕厥感', text: '感到快要昏倒或眼前发黑', options: SOMATIC_3 },
+            { id: 'phq15_9', tag: '心悸心跳加快', text: '感到心脏剧烈跳动或心跳加速（心慌）', options: SOMATIC_3 },
+            { id: 'phq15_10', tag: '气短呼吸不畅', text: '呼吸急促、气短或感觉喘不上气', options: SOMATIC_3 },
+            { id: 'phq15_11', tag: '亲密时不适', text: '性生活过程中感到疼痛或不顺畅（无相关经历请选“完全没有困扰”）', options: SOMATIC_3 },
+            { id: 'phq15_12', tag: '便秘或腹泻', text: '便秘、稀便或腹泻', options: SOMATIC_3 },
+            { id: 'phq15_13', tag: '恶心胀气消化不良', text: '恶心、胃胀气或消化不良', options: SOMATIC_3 },
+            { id: 'phq15_14', tag: '容易疲倦精力不足', text: '感到疲倦或精力严重不足', options: SOMATIC_3 },
+            { id: 'phq15_15', tag: '睡眠不安', text: '睡眠困难或睡不安稳', options: SOMATIC_3 }
+          ]
+        },
+        pss: {
+          id: 'pss', shortName: '压力 PSS-10', name: '压力负荷 · PSS-10', fullName: '感知压力量表（PSS-10）',
+          conditionName: '慢性压力过载状态', timeframeTitle: '时间范围：过去一个月内', timeframeDesc: '下列想法或感受在您身上发生的频率如何？', color: '#EA580C',
+          questions: [
+            { id: 'pss_1', tag: '因突发事件心烦', text: '因意外发生的事情而感到心烦意乱？', options: FREQ_5 },
+            { id: 'pss_2', tag: '感到无法掌控重要事', text: '感觉无法控制生活中重要的事情？', options: FREQ_5 },
+            { id: 'pss_3', tag: '感到紧张与高压', text: '感到精神紧张、很有压力？', options: FREQ_5 },
+            { id: 'pss_4', tag: '应对信心不足', text: '对处理个人问题的能力充满信心？（反向计分题：请按真实频率作答）', options: FREQ_5, reverse: true },
+            { id: 'pss_5', tag: '事情失控未按心意', text: '觉得事情正按您的意愿顺利发展？（反向计分题：请按真实频率作答）', options: FREQ_5, reverse: true },
+            { id: 'pss_6', tag: '觉得无法应付琐事', text: '发现自己无法应付所有必须去做的事情？', options: FREQ_5 },
+            { id: 'pss_7', tag: '难以控制日常烦躁', text: '能够控制生活中的烦躁情绪？（反向计分题：请按真实频率作答）', options: FREQ_5, reverse: true },
+            { id: 'pss_8', tag: '缺乏局势掌控感', text: '觉得自己把一切都掌控在手中？（反向计分题：请按真实频率作答）', options: FREQ_5, reverse: true },
+            { id: 'pss_9', tag: '因事失控而发怒', text: '因为事情超出控制范围而感到愤怒？', options: FREQ_5 },
+            { id: 'pss_10', tag: '觉得困难堆积难克服', text: '感到困难越积越多，以至于自己无法克服？', options: FREQ_5 }
+          ]
+        },
+        ocir: {
+          id: 'ocir', shortName: '强迫 OCI-R', name: '强迫维度 · OCI-R', fullName: '强迫症状自评量表（OCI-R）',
+          conditionName: '强迫障碍（强迫症）', timeframeTitle: '时间范围：过去一个月内', timeframeDesc: '下列描述的情况给您带来了多大程度的困扰？', color: '#0891B2',
+          questions: [
+            { id: 'ocir_1', tag: '过度储藏难丢弃', text: '我囤积了太多物品，结果碍手碍脚', options: DISTRESS_5 },
+            { id: 'ocir_2', tag: '反复检查', text: '我比实际需要更频繁地反复检查门窗、水电或文件', options: DISTRESS_5 },
+            { id: 'ocir_3', tag: '过度要求整齐', text: '如果物品没有摆放在恰当整齐的位置，我会感到心烦意乱', options: DISTRESS_5 },
+            { id: 'ocir_4', tag: '强迫计数', text: '做某些事情时，我总觉得有必须数数的冲动', options: DISTRESS_5 },
+            { id: 'ocir_5', tag: '害怕被污染感', text: '一想到接触过陌生人碰过的东西，我就不太敢去摸它', options: DISTRESS_5 },
+            { id: 'ocir_6', tag: '控制不住杂念', text: '我觉得很难控制自己脑海里的杂念', options: DISTRESS_5 },
+            { id: 'ocir_7', tag: '舍不得扔无用物', text: '我会收集和保留一些自己根本不需要的东西', options: DISTRESS_5 },
+            { id: 'ocir_8', tag: '反复核对门锁水电', text: '我会反复检查门、窗、抽屉、燃气开关等是否关好', options: DISTRESS_5 },
+            { id: 'ocir_9', tag: '物品被移动而焦躁', text: '如果别人改变了我摆放物品的方式，我会感到烦躁不安', options: DISTRESS_5 },
+            { id: 'ocir_10', tag: '必须重复特定动作', text: '我觉得自己必须把某些数字或动作重复一定次数', options: DISTRESS_5 },
+            { id: 'ocir_11', tag: '觉得沾染脏污要清洗', text: '有时仅仅因为觉得自己“脏了”或被污染，我就必须去洗漱或洗手', options: DISTRESS_5 },
+            { id: 'ocir_12', tag: '出现违心坏念头', text: '一些违背我本意的不愉快念头会强行闯入脑海而让我苦恼', options: DISTRESS_5 },
+            { id: 'ocir_13', tag: '怕不小心扔掉东西', text: '我因为害怕以后万一用得着，而避免把东西扔掉', options: DISTRESS_5 },
+            { id: 'ocir_14', tag: '反复开关检查水电', text: '即使刚刚关好过，我还是要反复回头检查水龙头或煤气开关', options: DISTRESS_5 },
+            { id: 'ocir_15', tag: '必须按特定顺序做事', text: '我需要把事情按照某种特定的顺序摆放或完成', options: DISTRESS_5 },
+            { id: 'ocir_16', tag: '迷信好数字/坏数字', text: '我觉得有“好数字”和“坏数字”之分，会影响我的选择', options: DISTRESS_5 },
+            { id: 'ocir_17', tag: '过度频繁洗手', text: '我洗手的次数比一般人要频繁得多，或每次洗很久', options: DISTRESS_5 },
+            { id: 'ocir_18', tag: '脑海不断涌现恶心念头', text: '脑海里经常会不断冒出一些让我反感或尴尬的念头，很难摆脱', options: DISTRESS_5 }
+          ]
+        },
+        spin: {
+          id: 'spin', shortName: '社交焦虑 Mini-SPIN', name: '社交焦虑 · Mini-SPIN', fullName: '简明社交焦虑筛查量表（Mini-SPIN）',
+          conditionName: '社交焦虑障碍', timeframeTitle: '时间范围：过去一周内', timeframeDesc: '下列陈述在多大程度上符合您过去一周的情况？', color: '#DB2777',
+          questions: [
+            { id: 'spin_1', tag: '怕出丑回避交谈', text: '因为害怕出丑，我会尽量避免在人前做某些事或与别人交谈', options: MATCH_5 },
+            { id: 'spin_2', tag: '回避成为众人焦点', text: '我会回避那些让我成为大家注意焦点的活动或场合', options: MATCH_5 },
+            { id: 'spin_3', tag: '最害怕尴尬显愚蠢', text: '被别人觉得尴尬或显得愚蠢，是我最害怕的事情之一', options: MATCH_5 }
+          ]
+        },
+        asrs: {
+          id: 'asrs', shortName: '注意 ASRS-6', name: '注意力维度 · ASRS-6', fullName: '成人 ADHD 自填筛查量表（WHO ASRS-6）',
+          conditionName: '成人注意缺陷多动倾向', timeframeTitle: '时间范围：过去六个月内', timeframeDesc: '回想您近半年来的学习、工作与生活，以下情况出现的频率如何？', color: '#CA8A04',
+          questions: [
+            { id: 'asrs_1', tag: '难完成任务收尾', text: '一旦任务中最具挑战的部分已经完成，您在最后收尾和完善细节上有多常遇到困难？', options: FREQ_5, threshold: 2 },
+            { id: 'asrs_2', tag: '需条理安排时难整理', text: '当做一件需要有条理安排的事情时，您有多常难以把各项事务理顺归类？', options: FREQ_5, threshold: 2 },
+            { id: 'asrs_3', tag: '易忘预约或待办', text: '您有多常忘记预约、约会或本应承担的待办事项？', options: FREQ_5, threshold: 2 },
+            { id: 'asrs_4', tag: '面对动脑任务严重拖延', text: '遇到需要大量思考或持续专注的任务时，您有多常回避或一再拖延才开始？', options: FREQ_5, threshold: 3 },
+            { id: 'asrs_5', tag: '久坐时手脚动个不停', text: '需要长时间坐着时，您有多常感到烦躁、手脚动来动去或摆弄小物件？', options: FREQ_5, threshold: 3 },
+            { id: 'asrs_6', tag: '像被马达驱动停不下来', text: '您有多常觉得自己过度活跃、像被内置马达推动一样停不下来？', options: FREQ_5, threshold: 3 }
+          ]
+        },
+        ptsd: {
+          id: 'ptsd', shortName: '创伤 PTSD', name: '创伤应激 · PC-PTSD-5', fullName: '初级保健创伤后应激障碍筛查（PC-PTSD-5）',
+          conditionName: '创伤后应激障碍（PTSD）', timeframeTitle: '时间范围：过去一个月内', timeframeDesc: '若您曾经历过极其惊恐、危机或创伤性的事件，过去一个月是否出现以下情况？（从未经历者全选“否”）', color: '#DC2626',
+          questions: [
+            { id: 'ptsd_1', tag: '噩梦或痛苦画面闪回', text: '做关于该事件的噩梦，或在不想想起的时候脑中突然浮现痛苦画面？', options: YES_NO },
+            { id: 'ptsd_2', tag: '刻意回避人或场所', text: '刻意不去想这件事，或极力避开会勾起痛苦回忆的场景、人物或话题？', options: YES_NO },
+            { id: 'ptsd_3', tag: '持续高度警觉易受惊', text: '时刻保持高度警惕、戒备四周，或比平时更容易受到惊吓？', options: YES_NO },
+            { id: 'ptsd_4', tag: '麻木感或与外界疏离', text: '感到情感麻木，或者与周围的人、平时活动及环境产生隔阂疏离感？', options: YES_NO },
+            { id: 'ptsd_5', tag: '强烈自责或难以停止责怪', text: '因为该事件或无法阻止它发生，产生强烈的内疚感、自责感，或反复责怪他人？', options: YES_NO }
+          ]
+        },
+        cdrisc: {
+          id: 'cdrisc', shortName: '韧性 CD-RISC-10', name: '正向心理韧性 · CD-RISC-10', fullName: '心理韧性简明量表（CD-RISC-10）',
+          conditionName: '心理韧性与抗压恢复力', timeframeTitle: '时间范围：过去一个月内', timeframeDesc: '以下积极应对能力的描述在多大程度上符合您的真实状态？（分数越高代表保护力越强）', color: '#059669', isPositive: true,
+          questions: [
+            { id: 'cdrisc_1', tag: '灵活适应变化', text: '当环境发生突发变化时，我能够随机应变、去适应它', options: MATCH_5 },
+            { id: 'cdrisc_2', tag: '能沉着应对未知状况', text: '无论遇到什么突如其来的状况，我通常都能想办法应付', options: MATCH_5 },
+            { id: 'cdrisc_3', tag: '能用幽默缓解压力', text: '面对困难或窘境时，我能试着看到事情幽默或轻松的一面', options: MATCH_5 },
+            { id: 'cdrisc_4', tag: '抗压后变得更强大', text: '经历和应对压力的过程，能让我变得更有力量', options: MATCH_5 },
+            { id: 'cdrisc_5', tag: '病痛挫折后快速复原', text: '在生病、受伤或遭遇挫折之后，我能够较快地恢复过来', options: MATCH_5 },
+            { id: 'cdrisc_6', tag: '克服障碍达成目标', text: '即使途中遇到障碍，我依然相信自己能够实现既定目标', options: MATCH_5 },
+            { id: 'cdrisc_7', tag: '高压下保持清醒专注', text: '在面对压力的情况下，我仍能保持注意力集中、思路清晰', options: MATCH_5 },
+            { id: 'cdrisc_8', tag: '不轻易被失败击垮', text: '一次或几次失败并不会轻易让我灰心放弃', options: MATCH_5 },
+            { id: 'cdrisc_9', tag: '视自己为坚强之人', text: '在面对人生挑战和困难时，我觉得自己是一个比较坚强的人', options: MATCH_5 },
+            { id: 'cdrisc_10', tag: '能消化痛苦悲伤情绪', text: '当出现悲伤、愤怒或恐惧等不适情绪时，我能够去承受和处理它们', options: MATCH_5 }
+          ]
+        },
+        msibpd: {
+          id: 'msibpd', shortName: '敏感 MSI-BPD', name: '情绪敏感 · MSI-BPD', fullName: '麦克莱恩情绪不稳定与人际敏感筛查（MSI-BPD）',
+          conditionName: '情绪波动与人际敏感特征', timeframeTitle: '时间范围：过往与近期的长期模式', timeframeDesc: '请回忆您平时人际互动与情绪体验中的常见模式：', color: '#9333EA',
+          questions: [
+            { id: 'msibpd_1', tag: '亲密关系剧烈起伏', text: '您最亲密的人际关系是否经常出现很多争吵，或频繁经历反复分手又复合？', options: YES_NO },
+            { id: 'msibpd_2', tag: '情绪痛苦时冲动伤己', text: '您是否曾故意伤害自己（如划伤、烫伤）或有过自杀企图/冲动？', options: YES_NO, isSafetyItem: true },
+            { id: 'msibpd_3', tag: '至少两方面冲动失控', text: '您是否在至少两方面出现过事后后悔的冲动行为（如狂买、暴食、危险驾驶或冲动消费）？', options: YES_NO },
+            { id: 'msibpd_4', tag: '短时间内情绪剧变', text: '您的情绪是否经常在几小时内就发生剧烈切换（比如上午还好好的，下午突然极度崩溃或烦躁）？', options: YES_NO },
+            { id: 'msibpd_5', tag: '经常强烈愤怒失控', text: '您是否经常感到非常愤怒，甚至在怒气中控制不住言语或行为？', options: YES_NO },
+            { id: 'msibpd_6', tag: '紧张时多疑不信任', text: '在压力或受伤时，您是否经常觉得别人不怀好意或对身边人产生强烈多疑？', options: YES_NO },
+            { id: 'msibpd_7', tag: '感到不真实或灵魂抽离', text: '您是否经常觉得周围的一切像在梦里一样不真实，或仿佛自己在旁边看着自己？', options: YES_NO },
+            { id: 'msibpd_8', tag: '长期内心空虚感', text: '您是否长期感到内心空荡荡的、像缺少了一块怎么也填不满的东西？', options: YES_NO },
+            { id: 'msibpd_9', tag: '对“我是谁”摇摆迷茫', text: '您是否经常觉得不清楚自己到底是谁、喜欢什么，自我形象或人生目标变化很大？', options: YES_NO },
+            { id: 'msibpd_10', tag: '极度害怕被抛弃孤立', text: '您是否曾因为极度害怕被重要的人抛弃或离开，而做出慌乱挽留或绝望的举动？', options: YES_NO }
+          ]
+        },
+        burnout: {
+          id: 'burnout', shortName: '倦怠 Burnout-9', name: '职业学业倦怠 · Burnout-9', fullName: '职业与学业倦怠自评量表（Burnout-9）',
+          conditionName: '职业 / 学业过劳倦怠', timeframeTitle: '时间范围：过去一个月内', timeframeDesc: '结合您近期的学习或工作状态，以下感受出现的频率如何？', color: '#B45309',
+          questions: [
+            { id: 'burnout_1', tag: '上班/上学前先疲惫', text: '一想到即将开始一天的工作或学习，我就感到精力被彻底抽空？', options: FREQ_5 },
+            { id: 'burnout_2', tag: '工作学习后彻底虚脱', text: '每天结束工作或学习任务后，我都感到筋疲力尽、完全恢复不过来？', options: FREQ_5 },
+            { id: 'burnout_3', tag: '面对任务情绪极度透支', text: '持续承担日常任务让我感到心理上非常疲惫和厌倦？', options: FREQ_5 },
+            { id: 'burnout_4', tag: '对学习工作冷漠疏离', text: '我变得越来越不在乎手头工作或学业的意义，只想麻木应付过去？', options: FREQ_5 },
+            { id: 'burnout_5', tag: '对同事/同学/服务对象麻木', text: '在需要与人打交道时，我容易变得缺乏耐心、态度冷淡或只想躲开？', options: FREQ_5 },
+            { id: 'burnout_6', tag: '怀疑自己付出的价值', text: '我开始怀疑自己这么努力工作或学习到底有什么价值和意义？', options: FREQ_5 },
+            { id: 'burnout_7', tag: '觉得做事效率明显下滑', text: '我觉得自己不像以前那样能游刃有余地解决问题，效率明显变慢？', options: FREQ_5 },
+            { id: 'burnout_8', tag: '很难从完成任务中获得成就感', text: '即使完成了工作或学业任务，我也很难感到开心或有成就感？', options: FREQ_5 },
+            { id: 'burnout_9', tag: '怀疑自己无法胜任当前要求', text: '我常常感到力不从心，担心自己无法胜任目前的角色要求？', options: FREQ_5 }
+          ]
+        },
+        ucla: {
+          id: 'ucla', shortName: '孤独感 UCLA-8', name: '孤独感 · UCLA-8', fullName: 'UCLA 简明孤独感量表（ULS-8）',
+          conditionName: '主观孤独感状态', timeframeTitle: '时间范围：近期日常感受', timeframeDesc: '以下关于人际陪伴与联结的感受，多常发生在您身上？', color: '#2563EB',
+          questions: [
+            { id: 'ucla_1', tag: '觉得缺乏陪伴', text: '您多常觉得自己缺乏伙伴的陪伴？', options: UCLA_FREQ_4 },
+            { id: 'ucla_2', tag: '觉得没有人可以求助', text: '您多常觉得遇到困难时没有人可以求助或依靠？', options: UCLA_FREQ_4 },
+            { id: 'ucla_3', tag: '人际外向联结不足', text: '您多常觉得自己是一个外向、容易与人打成一片的人？（反向计分题：请按真实频率作答）', options: UCLA_FREQ_4, reverse: true },
+            { id: 'ucla_4', tag: '觉得自己被冷落', text: '您多常觉得自己被周围的人冷落在一旁？', options: UCLA_FREQ_4 },
+            { id: 'ucla_5', tag: '觉得与别人格格不入', text: '您多常觉得自己与身边的人隔绝、格格不入？', options: UCLA_FREQ_4 },
+            { id: 'ucla_6', tag: '缺少能随时找到的倾诉者', text: '您多常觉得当自己需要陪伴时，总能找到愿意陪伴您的人？（反向计分题：请按真实频率作答）', options: UCLA_FREQ_4, reverse: true },
+            { id: 'ucla_7', tag: '身边有人却仍感孤单', text: '您多常觉得即使身边有其他人，但自己内心依然感到孤单？', options: UCLA_FREQ_4 },
+            { id: 'ucla_8', tag: '觉得没人真正理解自己', text: '您多常觉得身边没有人真正懂您的想法与处境？', options: UCLA_FREQ_4 }
+          ]
+        },
+        scoff: {
+          id: 'scoff', shortName: '饮食 SCOFF', name: '饮食困扰 · SCOFF', fullName: '进食与体型困扰快速筛查（SCOFF）',
+          conditionName: '饮食行为与体型困扰', timeframeTitle: '时间范围：近期（含近三个月）', timeframeDesc: '请根据您近期真实的进食与体型感受如实选择：', color: '#BE185D',
+          questions: [
+            { id: 'scoff_1', tag: '吃太饱后想催吐', text: '您是否曾因为觉得吃得太撑、太饱难受，而主动诱发自己呕吐？', options: YES_NO },
+            { id: 'scoff_2', tag: '担心进食失去控制', text: '您是否常常担心自己对“吃多少东西”已经失去了控制力？', options: YES_NO },
+            { id: 'scoff_3', tag: '短期体重骤降', text: '在最近三个月内，您的体重是否在非刻意合理减重下减轻了超过 6 公斤（约 12 斤）？', options: YES_NO },
+            { id: 'scoff_4', tag: '他人说瘦自己仍觉胖', text: '即使身边的人都说您已经很瘦了，您自己是否仍然觉得自己很胖？', options: YES_NO },
+            { id: 'scoff_5', tag: '食物与体重主宰情绪', text: '您是否觉得“吃什么、吃了多少或体重数字”几乎主宰了您一整天的心情和生活？', options: YES_NO }
+          ]
+        },
+        sassv: {
+          id: 'sassv', shortName: '手机依赖 SAS-SV', name: '手机与熬夜 · SAS-SV', fullName: '智能手机依赖简版量表（SAS-SV）',
+          conditionName: '手机与熬夜使用依赖', timeframeTitle: '时间范围：近期日常习惯', timeframeDesc: '以下关于手机使用的描述，在多大程度上符合您？', color: '#4338CA',
+          questions: [
+            { id: 'sassv_1', tag: '刷手机耽误计划任务', text: '因为使用智能手机，我错过了原本计划好要完成的工作或学习任务', options: AGREE_6 },
+            { id: 'sassv_2', tag: '听课/工作时容易分心', text: '在工作、学习或上课时，因为想看手机而很难保持专注', options: AGREE_6 },
+            { id: 'sassv_3', tag: '长期看手机致颈腕痛', text: '因为长时间使用手机，我的手腕、手指或脖颈经常感到酸痛', options: AGREE_6 },
+            { id: 'sassv_4', tag: '没带手机就焦躁不安', text: '如果身边没有智能手机，我会感到难以忍受、坐立不安', options: AGREE_6 },
+            { id: 'sassv_5', tag: '拿不到手机会烦躁易怒', text: '如果一会儿摸不到手机，我会变得没有耐心或容易发脾气', options: AGREE_6 },
+            { id: 'sassv_6', tag: '没用时也在惦记手机', text: '即使当前没有在使用手机，我脑海里也总是惦记着它', options: AGREE_6 },
+            { id: 'sassv_7', tag: '已影响生活仍舍不得放', text: '即使我知道手机已经影响到日常休息与生活，我还是决定不会放弃现在的使用习惯', options: AGREE_6 },
+            { id: 'sassv_8', tag: '频繁忍不住刷消息动态', text: '我总是忍不住一遍又一遍地查看手机，生怕错过别人发来的消息或动态', options: AGREE_6 },
+            { id: 'sassv_9', tag: '总比预期刷得久（尤其睡前）', text: '我每天实际使用智能手机的时间（尤其是睡前），往往比我原本打算的要长得多', options: AGREE_6 },
+            { id: 'sassv_10', tag: '身边人提醒用太久了', text: '身边的人（家人或朋友）曾告诉我，我花在智能手机上的时间实在太多了', options: AGREE_6 }
+          ]
+        }
+      };
+
+      const SCALE_CONFIGS = {
+        gad: {
+          minScore: 0, maxScore: 21, totalSegs: 4, highCutoff: 2, lowCutoff: 1,
+          subtitle: '评估过去两周内紧张、担忧与躯体焦躁频率',
+          tiers: [
+            { max: 4, level: '极轻微 / 正常范围', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–4 分处于正常波动区间，未达到临床初筛参考线（10 分），日常应对与心理弹性良好。',
+              desc: '过去两周内您的焦虑困扰处于正常或极轻微水平，情绪整体平稳。',
+              advice: ['继续保持规律作息、适度有氧运动与稳定的社交支持。', '遇到阶段性压力时，可去「随手减压舱」做几分钟呼吸引导放松。'] },
+            { max: 9, level: '轻度焦虑', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 5–9 分属于轻度焦虑倾向，尚未达到临床初筛参考线（10 分），提示近期存在一些压力敏感或紧张消耗，适合尽早温柔调节。',
+              desc: '您近期可能感受到一定程度的紧张、思虑增多或难以完全放松，建议开始关注压力来源。',
+              advice: ['将担忧写下来区分“可控”与“不可控”事项，减少反复反刍。', '减少浓茶、咖啡等咖啡因摄入，睡前 1 小时降低屏幕刺激。'] },
+            { max: 14, level: '中度焦虑', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 10–14 分已达到广泛性焦虑量表的初筛参考线（≥10 分），属于中度困扰，可能伴随持续担忧、易烦躁或睡眠受扰，建议由专业人士陪您评估。',
+              desc: '您的焦虑体验已达到需要重视的程度，可能伴随明显的不安、易烦躁或躯体紧绷感。',
+              advice: ['建议主动预约心理咨询师或医院心理门诊做一次温柔而系统的评估。', '每天安排固定放松训练（如本工具的 4-7-8 呼吸或 5-4-3-2-1 感官着陆）。'] },
+            { max: 21, level: '重度焦虑', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 15–21 分处于重度困扰区间，说明近期您可能承担了非常沉重的持续紧张，睡眠、专注或身体舒适度易受影响，非常建议尽快向专科医生寻求支持。',
+              desc: '您的得分提示过去两周内存在较强烈的持续性焦虑，可能已显著影响睡眠、专注或日常功能。',
+              advice: ['建议尽快前往正规医院精神心理科或心理医学中心获得规范评估与帮助。', '规范心理治疗（如 CBT）和必要医学干预对缓解焦虑通常非常有帮助。'] }
+          ]
+        },
+        phq: {
+          minScore: 0, maxScore: 27, totalSegs: 5, highCutoff: 2, lowCutoff: 1,
+          subtitle: '评估过去两周内情绪低落、兴趣减退、睡眠与精力状态',
+          tiers: [
+            { max: 4, level: '极轻微 / 正常范围', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–4 分处于正常情绪范围，未触及抑郁初筛参考线（10 分），兴趣、精力与睡眠节律总体稳定。',
+              desc: '过去两周内您的情绪活力、兴趣与睡眠状态整体较为稳定。',
+              advice: ['保持日常接触自然阳光与户外步行，维持稳定作息。'] },
+            { max: 9, level: '轻度抑郁倾向', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 5–9 分为轻度情绪低落或能量偏低状态，尚未达到中度初筛参考线（10 分），若持续超过两周建议多给自己关照或沟通倾诉。',
+              desc: '您近期可能存在一定的情绪低落、疲惫感或动力不足，值得给自己多一些关怀。',
+              advice: ['采用“微小行动”策略：每天只完成 1–2 件极小但可掌控的事，不要苛责自己。', '尽量维持固定起床时间与轻度户外活动，适度向身边人倾诉。'] },
+            { max: 14, level: '中度抑郁倾向', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 10–14 分已达到抑郁状态初筛参考线（≥10 分），属于中度困扰，兴趣减弱、疲倦或睡眠变化已影响生活感受，建议寻求专业支持。',
+              desc: '您的抑郁困扰已处于中等程度，可能较明显地影响兴趣、睡眠、精力或自我评价。',
+              advice: ['建议预约医院心理科或专业心理咨询师进行系统评估。', '疲惫与动力不足是状态信号，而非性格缺陷或“不够努力”。'] },
+            { max: 19, level: '中重度抑郁倾向', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '中重度',
+              severityAnalysis: '得分 15–19 分属于中重度情绪消耗水平，提示近期生活与心理负荷较大，单靠自己硬撑会很辛苦，建议尽快由精神心理专科医生为您评估支持。',
+              desc: '您近期承受着相当沉重的情绪负荷与精力消耗，日常生活很可能已受到明显干扰。',
+              advice: ['建议尽快前往正规医院精神心理科就诊，制定科学安全干预方案。', '切勿自行购买或服用处方药物，也尽量不要独自长期封闭。'] },
+            { max: 27, level: '重度抑郁倾向', tierClass: 'level-high', segCount: 5, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 20–27 分处于重度情绪困扰区间，说明您正经历很深的疲惫或痛苦，请务必让专业医生与信任的亲友陪您一起面对。',
+              desc: '您的得分提示当前处于较明显的抑郁困扰状态，需要及时获得专业医疗与身边人的温暖支持。',
+              advice: ['请尽快联系精神心理专科医生就诊，并邀请信任的家人或朋友陪同。', '如出现消极念头，请立即拨打心理援助热线 12356 或前往医院急诊。'] }
+          ]
+        },
+        isi: {
+          minScore: 0, maxScore: 28, totalSegs: 4, highCutoff: 2, lowCutoff: 1,
+          subtitle: '评估过去两周内入睡、维持睡眠、早醒及日间功能受影响程度',
+          tiers: [
+            { max: 7, level: '睡眠节律正常', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–7 分属于正常睡眠质量范围，夜间恢复较为充分。', desc: '过去两周您的入睡与睡眠维持整体良好，睡眠对白天的精力支持较为充足。',
+              advice: ['保持固定的就寝与起床时间（周末尽量不超过 1 小时波动）。'] },
+            { max: 14, level: '亚阈值轻度失眠', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 8–14 分提示轻度或阶段性睡眠受扰，尚未达到中度干预参考线（15 分），及时调整作息习惯通常能较好改善。',
+              desc: '您近期可能出现入睡偏慢、夜间易醒或醒后不够解乏的情况。',
+              advice: ['睡前 1 小时远离手机蓝光与刺激信息，可在「随手减压舱」做 4-7-8 助眠呼吸。', '躺下超过 20–30 分钟仍完全清醒时，可起身在昏暗灯光下看几页纸质书再回床。'] },
+            { max: 21, level: '中度临床失眠', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 15–21 分已达到明显失眠初筛参考线（≥15 分），睡眠质量受损已影响到白天精力与情绪稳定性，建议寻求睡眠或心理专业帮助。',
+              desc: '您的失眠困扰已达中度水平，可能伴有明显的“越怕睡不着越清醒”的睡眠焦虑。',
+              advice: ['推荐学习或接受“失眠认知行为治疗（CBT-I）”，它是改善长期失眠的首选温和非药物方法。', '避免白天长时间补觉，午睡控制在 20 分钟以内，下午 2 点后停止摄入咖啡因。'] },
+            { max: 28, level: '重度临床失眠', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 22–28 分属于重度睡眠困扰区间，持续缺觉容易放大白天疲惫感与情绪起伏，建议尽快至医院睡眠医学科或精神心理科共同调理。',
+              desc: '您目前的睡眠状况正承受严重困扰，白天的疲惫感与情绪耗竭可能已经相当明显。',
+              advice: ['建议尽快前往医院睡眠医学科或精神心理科评估，排查是否伴随情绪波动并制定安全调理方案。', '切勿自行长期服用镇静助眠药或借酒助眠。'] }
+          ]
+        },
+        phq15: {
+          minScore: 0, maxScore: 30, totalSegs: 4, highCutoff: 2, lowCutoff: 1,
+          subtitle: '评估过去四周内常见疼痛、心肺、肠胃及神经植物性躯体反应',
+          tiers: [
+            { max: 4, level: '极轻微 / 正常范围', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–4 分处于正常区间，近期身体不适主诉较少。', desc: '过去四周您极少受到持续性躯体不适的困扰。',
+              advice: ['继续保持均衡饮食、适度拉伸与规律作息。'] },
+            { max: 9, level: '轻度躯体不适', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 5–9 分为轻度躯体不适负荷，可能与近期疲劳、久坐姿势或轻度情绪紧张引起的自主神经敏感有关。',
+              desc: '您出现了一些轻度身体不适（如肩背酸痛、疲倦或胃肠小敏感），尚未达到明显躯体化参考线。',
+              advice: ['优先保证休息和日常活动拉伸，若单一部位持续不适建议做常规内科检查。'] },
+            { max: 14, level: '中度躯体化倾向', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 10–14 分达到中度躯体化参考线（≥10 分），说明身体多项不适出现较频繁。心慌、胸闷、胃胀和头痛有时也是压力的“身体信号”。',
+              desc: '您的身体正在发出明显的不适信号，若此前常规体检未查出明确器质性病变，可多留意身心压力的关联。',
+              advice: ['如胸痛、晕厥感或剧烈胃痛尚未体检，请先至相应内科排除器质性疾病。', '如体检无明显异常但仍难受，建议前往医院心身医学科或心理科综合调理。'] },
+            { max: 30, level: '重度躯体化倾向', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 15–30 分属于重度躯体不适负荷，多部位疼痛、乏力或植物神经症状已较明显地消耗精力与日常舒适感。',
+              desc: '您的躯体困扰处于较高水平，可能同时伴随着较高的情绪负荷或疲劳积累。',
+              advice: ['建议携带既往体检报告前往正规医院心身医学科或精神心理科进行综合评估。', '规律轻缓的有氧活动与腹式呼吸有助于平复过度紧张的自主神经系统。'] }
+          ]
+        },
+        pss: {
+          minScore: 0, maxScore: 40, totalSegs: 3, highCutoff: 3, lowCutoff: 2,
+          subtitle: '评估过去一个月内生活中的不可预测感、失控感与过载水平（含反向计分）',
+          tiers: [
+            { max: 13, level: '低压力 / 掌控感良好', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '轻度/正常',
+              severityAnalysis: '得分 0–13 分说明您近期主观感受到的压力较低，面对变化时仍保留较好的掌控感与缓冲余地。',
+              desc: '过去一个月您的压力水平较低，能够较从容地应对生活与工作要求。', advice: ['保持当前有效的时间分配与休闲恢复习惯。'] },
+            { max: 26, level: '中度压力负荷', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '中等负荷 · 建议适当减压', severityLabel: '中度',
+              severityAnalysis: '得分 14–26 分为中度感知压力，提示生活节奏偏紧或事务较多，适当预留喘息空间有助于防止能量进一步透支。',
+              desc: '您近期经常感到事情有些忙不过来或偶有失控感，需要主动为自己减负留白。',
+              advice: ['梳理近期待办事项，练习对非核心事务说“不”，划定工作与休息边界。', '每天预留 20 分钟完全脱离工作信息的放空或运动时间。'] },
+            { max: 40, level: '高度压力过载', tierClass: 'level-high', segCount: 3, suspectedStatus: 'high', suspectedLabel: '负荷较重 · 建议及时休整', severityLabel: '重度',
+              severityAnalysis: '得分 27–40 分属于高度压力过载区间，说明长期超负荷运转已让您感到疲惫与难以掌控，急需给自己减负休整。',
+              desc: '您当前正处于极高的主观压力之下，长期如此容易连带影响睡眠与情绪稳定。',
+              advice: ['建议制定实质性的工作/学业减负或休整计划，并与主管、家人或咨询师沟通分担压力。', '如已伴随失眠和情绪耗竭感，建议及时寻求专业心理支持。'] }
+          ]
+        },
+        ocir: {
+          minScore: 0, maxScore: 72, totalSegs: 4, highCutoff: 3, lowCutoff: 2,
+          subtitle: '评估过去一个月内反复检查、清洗、排序、计数及侵入性思维困扰',
+          tiers: [
+            { max: 11, level: '正常范围', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–11 分处于普通人群正常细心或习惯区间，未达到 OCI-R 初筛参考线（21 分）。',
+              desc: '过去一个月内您没有受到明显强迫思维或重复行为的困扰。', advice: ['保持适度整洁与细心即可。'] },
+            { max: 20, level: '轻度强迫倾向', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 12–20 分接近但尚未达到临床初筛参考线（21 分），有时在高压下人会更渴望通过“确定感/秩序感”来安抚焦虑。',
+              desc: '您在部分事项（如检查、整洁或反复思考）上存在一定困扰，但整体尚能调节。',
+              advice: ['尝试在安全小事上练习“容忍一点不确定”，温和减少反复确认次数。', '当大脑冒出不安念头时，把它当作“一闪而过的杂音”而非必须执行的命令。'] },
+            { max: 35, level: '中度强迫特征', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 21–35 分已达到 OCI-R 量表初筛参考线（≥21 分），属于中度困扰，反复思虑或确认行为可能正在消耗您较多时间与精力。',
+              desc: '您的强迫相关困扰已达到建议关注与评估的程度，可能因为明知没必要却放不下而感到辛苦。',
+              advice: ['建议寻求精神心理科或擅长强迫谱系的心理治疗师协助评估。', '“暴露与反应阻止疗法（ERP）”是国际公认帮助缓解这类困扰的温和有效方法。'] },
+            { max: 72, level: '重度强迫特征', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 36–72 分属于重度困扰区间，说明反复念头或清洗/检查等行为已带来较深疲惫，建议尽早就诊获取帮助。',
+              desc: '您目前可能正经历强迫循环带来的较大精神消耗，这并不是性格矫情，而是大脑警报过于敏感。',
+              advice: ['建议尽快前往正规医院精神心理科就诊，规范的专业治疗通常能带来明显松绑与改善。'] }
+          ]
+        },
+        spin: {
+          minScore: 0, maxScore: 12, totalSegs: 4, highCutoff: 3, lowCutoff: 2,
+          subtitle: '筛查过去一周内面对人际社交与成为焦点时的恐惧和回避程度',
+          tiers: [
+            { max: 3, level: '正常社交舒适度', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–3 分未达 Mini-SPIN 初筛参考线（6 分），即使偶尔在重要场合有点紧张也属人之常情。',
+              desc: '您在日常社交与人前表现中整体比较自如，没有明显的社交回避。', advice: ['继续维持舒适的日常社交节奏。'] },
+            { max: 5, level: '轻度社交紧张', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 4–5 分接近但未达到社交焦虑初筛参考线（6 分），提示您在受关注场合容易紧张或顾虑他人目光。',
+              desc: '您对他人评价较为敏感，有时会倾向于避开容易尴尬的场合。', advice: ['尝试从熟悉、低压力的小范围交流开始循序适应，温柔接纳自己偶尔的紧张反应。'] },
+            { max: 8, level: '中度社交焦虑倾向', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 6–8 分已达到 Mini-SPIN 初筛参考线（≥6 分），提示人际紧张或回避倾向已给求职、发言或日常交往带来明显心理负担。',
+              desc: '您较容易担心在人前表现笨拙或被负面评价，社交场合往往伴随着较大压力。',
+              advice: ['建议预约心理咨询师沟通，认知行为疗法（CBT）有助于缓解对他人评价的过度担忧。'] },
+            { max: 12, level: '重度社交焦虑倾向', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 9–12 分属于重度社交困扰区间，提示社交场合下的紧张与回避已比较强烈，寻求专业支持能帮您逐步拓宽舒适圈。',
+              desc: '社交评价带来的压力几乎令您尽量躲避公开交流或聚会，这并非性格内向这么简单。',
+              advice: ['建议前往医院心理科或专业咨询机构评估，专业的心理干预结合医疗支持能带来很大改善。'] }
+          ]
+        },
+        ptsd: {
+          minScore: 0, maxScore: 5, totalSegs: 4, highCutoff: 1, lowCutoff: null,
+          subtitle: '筛查过去一个月内创伤经历引发的闪回、回避、警觉与内疚反应',
+          tiers: [
+            { max: 1, level: '阴性 / 无明显创伤应激', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–1 分低于 PC-PTSD-5 初筛参考线（3 分），目前未显现明显的创伤后应激反应。',
+              desc: '过去一个月内您未出现明显的创伤后应激残留反应。', advice: ['保持安全稳定的人际与生活支持网络即可。'] },
+            { max: 2, level: '轻度创伤应激残留', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 2 分接近但未达初筛参考线（3 分），提示过往不愉快或惊吓事件仍在一定程度上牵动警惕情绪。',
+              desc: '某些回忆或线索仍可能引起您的情绪波动或刻意绕开，但尚未构成全面干扰。', advice: ['给自己留出安全的心理缓冲时间，必要时可找擅长创伤支持的咨询师倾诉。'] },
+            { max: 3, level: '中度创伤后应激倾向', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 3 分已达到 PC-PTSD-5 初筛参考线（≥3 分），闪回、回避、警觉或麻木感正影响您的安全感与休息，建议专业评估。',
+              desc: '过往伤痛的保护性警报似乎还未完全解除，神经系统仍保持着“防备危险”的紧绷状态。',
+              advice: ['建议寻求精神心理专科或创伤治疗专业咨询师陪伴评估（如 EMDR、创伤聚焦 CBT 等）。', '出现不适回忆时，可用「随手减压舱」里的 5-4-3-2-1 感官着陆把自己带回当下。'] },
+            { max: 5, level: '重度创伤后应激倾向', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 4–5 分提示较为密集的创伤应激反应，常伴随失眠、易受惊吓或强烈自责，非常建议尽早获取专科医疗与创伤心理支持。',
+              desc: '您正承受着较重的创伤应激煎熬，这不是您的脆弱，而是身心在经历冲击后的自然防御反应。',
+              advice: ['建议尽快前往正规医院精神心理科或创伤心理门诊就诊，专业温柔的支持能帮您安全走出痛苦记忆。'] }
+          ]
+        },
+        cdrisc: {
+          minScore: 0, maxScore: 40, totalSegs: 4, highCutoff: 3, lowCutoff: null,
+          subtitle: '正向保护力维度：评估面对变化、压力与挫折时的适应及恢复能力（分数越高越好）',
+          tiers: [
+            { max: 14, level: '韧性明显耗竭（需休整支持）', tierClass: 'level-high', segCount: 1, suspectedStatus: 'borderline', suspectedLabel: '能量偏低 · 需温柔休整', severityLabel: '重度耗竭',
+              severityAnalysis: (t) => `正向得分 ${t}/40 分偏低，表明您当前的心理缓冲资源与抗压复原力正处于明显透支状态，面对挫折时更容易感到无力。`,
+              desc: '近期持续的压力或情绪低谷可能消耗了您大部分的心理能量，这不是您“本来就很脆弱”，而是油箱暂时见底了。',
+              advice: ['现阶段请以“止损和休息”为第一优先，允许自己暂时降低高目标要求。', '多依赖外部支持（亲友陪伴、专业咨询），不要要求自己在低能量时硬靠意志力硬扛。'] },
+            { max: 22, level: '韧性偏弱（缓冲空间有限）', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '缓冲偏弱 · 可逐步补强', severityLabel: '轻度不足',
+              severityAnalysis: (t) => `正向得分 ${t}/40 分处于偏低区间，说明在高压或突发变化下，您的复原速度略慢、心理能量储备有待逐步补充。`,
+              desc: '您在平稳期可以应付日常事务，但一旦连续遭遇打击或高压，心理弹性容易受限。',
+              advice: ['从建立可掌控的日常微习惯（规律运动、睡眠保护）开始慢慢恢复自信与掌控感。'] },
+            { max: 31, level: '韧性良好（稳定保护力）', tierClass: 'level-ok', segCount: 3, suspectedStatus: 'no', suspectedLabel: '保护力良好', severityLabel: '良好（高弹性）',
+              severityAnalysis: (t) => `正向得分 ${t}/40 分处于良好水平，说明您具备较好的适应力与恢复资源，能在一定程度上缓冲焦虑、抑郁或生活压力的冲击。`,
+              desc: '您面对困难时具有较好的韧性与复原基础，即使遇到波动也能较快找到支点。',
+              advice: ['继续保留那些曾帮您度过难关的兴趣爱好、运动和可信赖的人际联结。'] },
+            { max: 40, level: '韧性充沛（强保护力）', tierClass: 'level-ok', segCount: 4, suspectedStatus: 'no', suspectedLabel: '保护力充沛', severityLabel: '充沛（极佳）',
+              severityAnalysis: (t) => `正向得分 ${t}/40 分处于高韧性区间，您在适应变化、压力聚焦和情绪消化方面展现出突出的心理复原资源。`,
+              desc: '您拥有很强的心理弹性与内在恢复力，这是抵御各类情绪困扰的重要保护伞。',
+              advice: ['在保持良好抗压能力的同时，也记得体察身体疲惫信号，不必事事都强求自己完美扛下。'] }
+          ]
+        },
+        msibpd: {
+          minScore: 0, maxScore: 10, totalSegs: 4, highCutoff: 1, lowCutoff: null,
+          subtitle: '评估情绪剧烈起伏、怕被抛弃、内心空虚与人际敏感特征（常与双相情绪做鉴别参考）',
+          tiers: [
+            { max: 3, level: '情绪稳定度良好', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–3 分低于 MSI-BPD 参考线（7 分），情绪稳定性与人际安全感整体较好。',
+              desc: '您的情绪反应与人际互动整体较为稳定，没有明显的人格敏感波动困扰。', advice: ['继续保持健康坦诚的亲密与朋友沟通方式。'] },
+            { max: 6, level: '轻度情绪敏感倾向', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 4–6 分尚未达到 MSI-BPD 初筛参考线（7 分），但提示在亲密关系受挫或高压时容易出现较强烈的被抛弃感或情绪落差。',
+              desc: '您在人际关系中可能比较敏锐，容易因对方态度微调而引发内心波动。',
+              advice: ['情绪激动时先按下“暂停键”，用「随手减压舱」先让情绪降温 10 分钟再沟通。'] },
+            { max: 8, level: '情绪波动敏感达参考线', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 7–8 分已达到 MSI-BPD 初筛参考线（≥7 分），提示可能存在较频繁的情绪骤起骤落、空虚感或人际冲突，建议寻求擅长情绪调节的心理专业人士评估。',
+              desc: '您的内心可能经常在“极度渴望亲近”和“害怕受伤/愤怒防卫”之间反复拉扯，承受了不小的痛苦。',
+              advice: ['辩证行为疗法（DBT）在改善情绪剧烈波动、空虚感与人际敏感方面有非常扎实的循证效果。', '若同时勾选过双相（MDQ）线索，建议面诊精神心理科由医生帮助厘清“小时级波动”与“周期性心境发作”的区别。'] },
+            { max: 10, level: '高度情绪敏感与起伏', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 9–10 分属于高度敏感与情绪不稳定区间，提示内心痛苦感、空虚感或冲动反应较为密集，非常建议尽快获得专业精神心理科与心理治疗支持。',
+              desc: '这段时间您可能觉得情绪像坐过山车一样不受控制，这并非您的错，往往与长期敏锐的神经系统及过往关系创伤有关。',
+              advice: ['强烈建议预约正规医院精神心理科或接受 DBT 治疗师的系统支持，不要独自承受这份撕扯感。'] }
+          ]
+        },
+        burnout: {
+          minScore: 0, maxScore: 36, totalSegs: 4, highCutoff: 3, lowCutoff: 2,
+          subtitle: '从情绪耗竭、麻木疏离与成就感下降三维度评估工作或学业过劳状态',
+          tiers: [
+            { max: 10, level: '工作/学业精力良好', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–10 分表明您当前的工作或学习投入度与精力恢复较为平衡，尚未出现过劳倦怠。',
+              desc: '您目前的学业或工作负荷处于可控范围，依然保留一定的成就感与动力。', advice: ['保持劳逸结合，下班/放学后及时切换生活频道。'] },
+            { max: 18, level: '轻度过劳倦怠', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 11–18 分提示您已出现轻度倦怠信号，下班/放学后常觉得难以彻底恢复，对重复性任务开始产生疲惫感。',
+              desc: '持续的日程消耗正在悄悄磨掉您的热情，需要及时给自己留一点“只属于自己”的恢复时间。',
+              advice: ['每天设定清晰的“停工/停学截止时间”，减少无意义的内耗性加班或熬夜赶工。'] },
+            { max: 27, level: '中度过劳倦怠', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '负荷较重 · 建议主动减压', severityLabel: '中度',
+              severityAnalysis: '得分 19–27 分属于中度职业/学业倦怠，表现为明显的情绪掏空感、工作麻木敷衍感及自我效能下降，容易进一步诱发抑郁情绪。',
+              desc: '您并不是“变懒了”或“能力退步”，而是长期超负荷运转导致心理电池严重亏电。',
+              advice: ['建议安排连续几天的真正休假（不处理消息和任务），重新评估当前工作/学习目标是否超出合理承受线。', '如伴随长期失眠或情绪低落，建议和心理咨询师聊聊减压与边界调整。'] },
+            { max: 36, level: '重度过劳耗竭', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快休整', severityLabel: '重度',
+              severityAnalysis: '得分 28–36 分提示已处于重度倦怠与彻底耗竭区间，身心能量已接近透支极限，继续硬扛极易引发躯体不适或中重度抑郁/焦虑发作。',
+              desc: '您现在最需要的不是“再逼自己一把”，而是立刻暂停透支、认真休整并寻求外部理解与支持。',
+              advice: ['强烈建议主动申请调休、减负或与家人/导师/主管坦诚沟通现状，必要时前往心理科评估是否已并发焦虑抑郁。'] }
+          ]
+        },
+        ucla: {
+          minScore: 0, maxScore: 24, totalSegs: 4, highCutoff: 2, lowCutoff: 1,
+          subtitle: '评估主观孤独感、缺乏陪伴感与社会联结满足度（含反向计分）',
+          tiers: [
+            { max: 7, level: '人际联结感良好', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '联结良好 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0–7 分说明您目前的人际陪伴与心理联结比较充足，较少被孤立感困扰。',
+              desc: '您在生活中能感受到较为稳定的支持与理解。', advice: ['继续珍视并维护身边真诚的关系。'] },
+            { max: 13, level: '轻度孤独感', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有孤单 · 建议留意', severityLabel: '轻度',
+              severityAnalysis: '得分 8–13 分提示您偶尔会觉得缺少懂自己的人或渴望更多高质量陪伴，属于生活中较常见阶段性孤单。',
+              desc: '有时即便身处人群中，您也会冒出一阵淡淡的疏离与无人倾诉感。',
+              advice: ['不必强迫自己去挤热闹的无效社交，尝试主动约一两位相处最舒服的朋友吃顿饭或线上聊十分钟。'] },
+            { max: 18, level: '中度孤独感', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '偏高 · 建议增加支持联结', severityLabel: '中度',
+              severityAnalysis: '得分 14–18 分属于中度主观孤独感，长期觉得“没人懂、没人帮”会明显削弱面对压力时的心理缓冲力。',
+              desc: '您近期可能觉得与周围世界隔了一层玻璃，很难找到真正能卸下防备倾诉的对象。',
+              advice: ['可以尝试参加固定兴趣社群（读书、运动、手工、志愿活动），或通过专业心理咨询建立安全稳定的人际支持体验。'] },
+            { max: 24, level: '重度孤立与孤独感', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议寻求陪伴支持', severityLabel: '重度',
+              severityAnalysis: '得分 19–24 分提示强烈的孤立无援感，常与情绪低落或自我封闭相互强化，建议主动让心理专业人员或亲近的人走进您的支持圈。',
+              desc: '您可能正承受着很深的孤单与无助感，但请记得“此刻身边没人懂”不代表您不值得被看见和陪伴。',
+              advice: ['建议联系心理咨询师或前往心理门诊倾诉梳理；如果随时需要一个安全倾听的声音，全国心理援助热线 12356 24小时都在。'] }
+          ]
+        },
+        scoff: {
+          minScore: 0, maxScore: 5, totalSegs: 4, highCutoff: 1, lowCutoff: null,
+          subtitle: '筛查暴食失控感、催吐行为及对体重体型的过度焦虑',
+          tiers: [
+            { max: 0, level: '进食与体型心态平稳', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '状态平稳 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 0 分未触发 SCOFF 饮食困扰筛查项，您对进食与体重的态度较为从容。',
+              desc: '近期没有出现明显的进食失控或体型焦虑困扰。', advice: ['保持规律三餐与顺应饥饱的自然饮食习惯即可。'] },
+            { max: 1, level: '轻度饮食/体型在意', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 1 分未达到 SCOFF 初筛参考线（2 分），但提示您在进食控制或体重评价方面存在一定敏感。',
+              desc: '您可能偶尔因压力而出现多吃后的内疚，或对体重数字比较在意。',
+              advice: ['尝试避免极端节食与用食物惩罚/奖赏自己，把焦点慢慢放回身体的饥饱信号和精力感受上。'] },
+            { max: 3, level: '饮食困扰达参考线', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达初筛线 · 建议专业评估', severityLabel: '中度',
+              severityAnalysis: '得分 2–3 分已达到 SCOFF 初筛参考线（≥2 分），提示暴食失控、体重焦虑或代偿行为可能已开始影响您的身心健康。',
+              desc: '食物与体重似乎占用了您太多的心理空间，甚至在压力大时成为一种难以控制的情绪出口。',
+              advice: ['建议寻求临床营养科配合心理科/进食障碍专业咨询师评估，不要通过自责或更严苛的节食来“弥补”暴食。'] },
+            { max: 5, level: '明显饮食行为困扰', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 建议尽快就医', severityLabel: '重度',
+              severityAnalysis: '得分 4–5 分提示进食与体型困扰已经相当密集，催吐或长期节食/暴食循环容易损害消化、电解质平衡与情绪健康。',
+              desc: '您目前在这方面承受了很深的挣扎与疲惫，这是完全可以通过专业医疗和心理干预慢慢恢复的困扰。',
+              advice: ['强烈建议尽快前往正规医院精神心理科（或进食障碍专病门诊）及内科检查身体指标，获得科学温和的康复支持。'] }
+          ]
+        },
+        sassv: {
+          minScore: 10, maxScore: 60, totalSegs: 4, highCutoff: 4, lowCutoff: 3,
+          subtitle: '评估智能手机过度依赖、消息焦虑及睡前停不下来对作息专注的影响',
+          tiers: [
+            { max: 24, level: '手机使用节律健康', tierClass: 'level-ok', segCount: 1, suspectedStatus: 'no', suspectedLabel: '节律健康 · 风险较低', severityLabel: '无明显困扰',
+              severityAnalysis: '得分 10–24 分低于 SAS-SV 依赖参考线（32 分），您能够较自如地把手机当作工具而非被屏幕牵着走。',
+              desc: '您的手机使用习惯较为健康，没有明显耽误睡眠或日常专注。', advice: ['继续保持睡前放下手机的良好节律。'] },
+            { max: 31, level: '轻度手机依赖倾向', tierClass: 'level-mild', segCount: 2, suspectedStatus: 'borderline', suspectedLabel: '略有倾向 · 建议日常留意', severityLabel: '轻度',
+              severityAnalysis: '得分 25–31 分接近但未达 SAS-SV 参考线（32 分），有时会在疲惫或睡前不自觉多刷一会儿，占用休息时间。',
+              desc: '您偶尔会有“本来只想看五分钟，结果刷了一小时”的情况，尤其是压力大或夜晚独自放松时。',
+              advice: ['尝试给高频短视频/社交软件设置睡前锁定或使用时长提醒，把充电线放到离床稍远的地方。'] },
+            { max: 44, level: '中度手机与熬夜依赖', tierClass: 'level-mod', segCount: 3, suspectedStatus: 'yes', suspectedLabel: '达参考线 · 建议数字减负', severityLabel: '中度',
+              severityAnalysis: '得分 32–44 分已跨过 SAS-SV 筛查参考线（≥32 分），说明过度刷手机已较明显地挤占了睡眠时间、削弱了白天注意力或带来颈腕疲劳。',
+              desc: '手机往往成了逃避无聊、拖延或缓解当下焦虑的快速安慰剂，但刷完后反而更累、更空虚。',
+              advice: ['睡前 45 分钟开启手机“灰度显示/勿扰模式”，用纸质书、听轻音乐或呼吸引导替代刷屏幕。', '关闭非必要消息红点推送，减少大脑被即时反馈碎片化切割。'] },
+            { max: 60, level: '重度手机依赖与作息干扰', tierClass: 'level-high', segCount: 4, suspectedStatus: 'high', suspectedLabel: '明显偏高 · 易干扰睡眠专注', severityLabel: '重度',
+              severityAnalysis: '得分 45–60 分属于重度手机使用依赖区间，提示手机已深刻干扰夜间睡眠时长、日间执行力甚至情绪烦躁度，急需温和渐进的数字戒断。',
+              desc: '离开手机会感到强烈空虚或不安，睡前熬夜刷屏可能已经成为您失眠、注意力下降或次日疲惫的重要推手。',
+              advice: ['建议先从每天固定 1 小时（如睡前）把手机放客厅充电开始逐步夺回掌控感；若背后其实是高焦虑或失眠睡不着，建议一并调理情绪与睡眠。'] }
+          ]
+        }
+      };
+
+      const state = {
+        selectedDims: [...DIM_ORDER],
+        items: [],
+        currentIndex: 0,
+        answers: {},
+        autoAdvance: true,
+        advanceTimer: null,
+        lastResults: null,
+        lastSavedSnapshot: false
+      };
+
+      // Safe localStorage helpers
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // DOM refs
+      const rootEl = document.documentElement;
+      const btnNight = document.getElementById('btn-toggle-night');
+      const btnFont = document.getElementById('btn-toggle-font');
+      const mainNav = document.getElementById('main-nav');
+      const navTabs = Array.from(mainNav.querySelectorAll('.nav-tab'));
+
+      const views = {
+        welcome: document.getElementById('view-welcome'),
+        quiz: document.getElementById('view-quiz'),
+        report: document.getElementById('view-report'),
+        relief: document.getElementById('view-relief'),
+        checkin: document.getElementById('view-checkin'),
+        history: document.getElementById('view-history')
+      };
+
+      const moduleSelector = document.getElementById('module-selector');
+      const startSummary = document.getElementById('start-summary');
+      const btnStart = document.getElementById('btn-start');
+
+      const quizDimBadge = document.getElementById('quiz-dim-badge');
+      const quizCurrentNum = document.getElementById('quiz-current-num');
+      const quizTotalNum = document.getElementById('quiz-total-num');
+      const quizProgressFill = document.getElementById('quiz-progress-fill');
+      const quizTimeframeBar = document.getElementById('quiz-timeframe-bar');
+      const quizTimeframeTitle = document.getElementById('quiz-timeframe-title');
+      const quizTimeframeDesc = document.getElementById('quiz-timeframe-desc');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizQuestionSubhint = document.getElementById('quiz-question-subhint');
+      const quizOptions = document.getElementById('quiz-options');
+      const safetyInlineBox = document.getElementById('safety-inline-box');
+      const toggleAutoNext = document.getElementById('toggle-auto-next');
+      const btnQuit = document.getElementById('btn-quit');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const quizModuleTabs = document.getElementById('quiz-module-tabs');
+      const quizDotNav = document.getElementById('quiz-dot-nav');
+
+      const reportStack = document.getElementById('report-stack');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // Theme & Font preferences
+      function applyPrefs() {
+        const isNight = readStore(STORAGE_KEYS.theme, false) === true;
+        const isLarge = readStore(STORAGE_KEYS.font, false) === true;
+        rootEl.classList.toggle('theme-night', isNight);
+        rootEl.classList.toggle('font-large', isLarge);
+        btnNight.classList.toggle('active', isNight);
+        btnNight.setAttribute('aria-pressed', String(isNight));
+        btnFont.classList.toggle('active', isLarge);
+        btnFont.setAttribute('aria-pressed', String(isLarge));
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', isNight ? '#121719' : '#F6F8F7');
+      }
+
+      btnNight.addEventListener('click', () => {
+        const next = !rootEl.classList.contains('theme-night');
+        writeStore(STORAGE_KEYS.theme, next);
+        applyPrefs();
+      });
+
+      btnFont.addEventListener('click', () => {
+        const next = !rootEl.classList.contains('font-large');
+        writeStore(STORAGE_KEYS.font, next);
+        applyPrefs();
+      });
+
+      // Breathing timer & view switching
+      let breathInterval = null;
+      let breathState = { running: false, mode: '478', phaseIdx: 0, secLeft: 0, cycles: 0 };
+
+      function stopBreathing() {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        breathState.running = false;
+        const btn = document.getElementById('btn-breath-toggle');
+        if (btn) btn.textContent = '开始引导';
+      }
+
+      function switchView(name) {
+        if (name !== 'relief') stopBreathing();
+        Object.keys(views).forEach((k) => views[k].classList.toggle('active', k === name));
+        mainNav.classList.toggle('hidden', name === 'quiz');
+
+        const activeTab = (name === 'welcome' || name === 'report' || name === 'quiz') ? 'quiz-home' : name;
+        navTabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === activeTab));
+
+        if (name === 'checkin') renderCheckinViews();
+        if (name === 'history') renderHistoryView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          if (target === 'quiz-home') {
+            switchView(state.lastResults ? 'report' : 'welcome');
+          } else {
+            switchView(target);
+          }
+        });
+      });
+
+      function applyPreset(preset) {
+        const map = {
+          all: DIM_ORDER,
+          core3: ['gad', 'phq', 'mdq'],
+          core6: ['gad', 'phq', 'mdq', 'isi', 'phq15', 'pss'],
+          life5: ['msibpd', 'burnout', 'ucla', 'scoff', 'sassv'],
+          none: []
+        };
+        const target = new Set(map[preset] || []);
+        moduleSelector.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.checked = target.has(cb.value);
+        });
+        updateModuleSummary();
+      }
+
+      function updateModuleSummary() {
+        const checkedSet = new Set(
+          Array.from(moduleSelector.querySelectorAll('input[type="checkbox"]'))
+            .filter((c) => c.checked)
+            .map((c) => c.value)
+        );
+        state.selectedDims = DIM_ORDER.filter((d) => checkedSet.has(d));
+
+        moduleSelector.querySelectorAll('.module-card').forEach((card) => {
+          card.classList.toggle('selected', checkedSet.has(card.dataset.dim));
+        });
+
+        const totalQ = state.selectedDims.reduce((sum, dim) => sum + SCALES[dim].questions.length, 0);
+        const mins = Math.max(1, Math.ceil(totalQ / 8));
+        if (state.selectedDims.length === 0) {
+          startSummary.innerHTML = '<span style="color:var(--high)">请至少选择 1 个测评模块</span>';
+          btnStart.disabled = true;
+        } else {
+          startSummary.innerHTML = `已选 <strong>${state.selectedDims.length}</strong> 个模块 · 共 <strong>${totalQ}</strong> 题 · 预计用时约 <strong>${mins} 分钟</strong>`;
+          btnStart.disabled = false;
+        }
+      }
+
+      moduleSelector.addEventListener('change', updateModuleSummary);
+      document.querySelectorAll('.btn-chip[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      function buildQuizItems() {
+        const items = [];
+        state.selectedDims.forEach((dim) => {
+          const scale = SCALES[dim];
+          scale.questions.forEach((q, idx) => {
+            items.push({
+              dim,
+              scale,
+              qIndexInScale: idx + 1,
+              qTotalInScale: scale.questions.length,
+              ...q
+            });
+          });
+        });
+        state.items = items;
+        state.currentIndex = 0;
+        state.answers = {};
+        state.lastResults = null;
+        state.lastSavedSnapshot = false;
+      }
+
+      function renderQuestion() {
+        clearTimeout(state.advanceTimer);
+        const item = state.items[state.currentIndex];
+        if (!item) return;
+
+        const dim = item.dim;
+        quizDimBadge.className = `dim-badge dim-${dim}`;
+        quizDimBadge.textContent = `${item.scale.name}（${item.qIndexInScale}/${item.qTotalInScale}）`;
+
+        quizCurrentNum.textContent = String(state.currentIndex + 1);
+        quizTotalNum.textContent = String(state.items.length);
+
+        const answeredCount = state.items.filter((it) => state.answers[it.id] !== undefined).length;
+        const pct = Math.round(((state.currentIndex + 1) / state.items.length) * 100);
+        quizProgressFill.style.width = `${pct}%`;
+        quizProgressFill.style.backgroundColor = item.scale.color;
+
+        quizTimeframeBar.className = `timeframe-bar dim-${dim}`;
+        quizTimeframeTitle.textContent = item.scale.timeframeTitle;
+        quizTimeframeDesc.textContent = item.scale.timeframeDesc;
+
+        quizQuestionText.textContent = item.text;
+        quizQuestionSubhint.textContent = item.subhint || '';
+        quizQuestionSubhint.style.display = item.subhint ? 'block' : 'none';
+
+        const currentVal = state.answers[item.id];
+        quizOptions.innerHTML = '';
+
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-btn dim-${dim}${currentVal === opt.value ? ' selected' : ''}`;
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(currentVal === opt.value));
+
+          btn.innerHTML = `
+            <span class="option-left">
+              <span class="option-key">${idx + 1}</span>
+              <span class="option-label">${opt.label}</span>
+            </span>
+            <span class="option-sub">${opt.sub}</span>
+          `;
+
+          btn.addEventListener('click', () => selectOption(item, opt.value));
+          quizOptions.appendChild(btn);
+        });
+
+        const showSafety = Boolean(item.isSafetyItem && currentVal !== undefined && currentVal >= 1);
+        safetyInlineBox.classList.toggle('show', showSafety);
+
+        btnPrev.disabled = state.currentIndex === 0;
+        const isLast = state.currentIndex === state.items.length - 1;
+        btnNext.textContent = isLast
+          ? `生成测评报告 (${answeredCount}/${state.items.length})`
+          : '下一题';
+
+        renderModuleTabsAndDots(dim);
+      }
+
+      function renderModuleTabsAndDots(currentDim) {
+        quizModuleTabs.innerHTML = '';
+        state.selectedDims.forEach((dim) => {
+          const scale = SCALES[dim];
+          const firstIdx = state.items.findIndex((it) => it.dim === dim);
+          const doneInScale = scale.questions.filter((q) => state.answers[q.id] !== undefined).length;
+          const allDone = doneInScale === scale.questions.length;
+
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = `mod-tab dim-${dim}${dim === currentDim ? ' active' : ''}${allDone ? ' done' : ''}`;
+          tab.textContent = `${scale.shortName} (${doneInScale}/${scale.questions.length})`;
+          tab.addEventListener('click', () => {
+            if (firstIdx !== -1) {
+              state.currentIndex = firstIdx;
+              renderQuestion();
+            }
+          });
+          quizModuleTabs.appendChild(tab);
+        });
+
+        const activeTabEl = quizModuleTabs.querySelector('.mod-tab.active');
+        if (activeTabEl && typeof activeTabEl.scrollIntoView === 'function') {
+          activeTabEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        quizDotNav.innerHTML = '';
+        state.items.forEach((it, idx) => {
+          if (it.dim !== currentDim) return;
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'q-dot';
+          if (state.answers[it.id] !== undefined) dot.classList.add('answered');
+          if (idx === state.currentIndex) dot.classList.add('current');
+          dot.textContent = String(it.qIndexInScale);
+          dot.title = `${it.scale.shortName} 第 ${it.qIndexInScale} 题`;
+          dot.addEventListener('click', () => {
+            state.currentIndex = idx;
+            renderQuestion();
+          });
+          quizDotNav.appendChild(dot);
+        });
+      }
+
+      function selectOption(item, value) {
+        state.answers[item.id] = value;
+        renderQuestion();
+
+        const isLast = state.currentIndex === state.items.length - 1;
+        const shouldHold = Boolean(item.isSafetyItem && value >= 1);
+        if (state.autoAdvance && !isLast && !shouldHold) {
+          clearTimeout(state.advanceTimer);
+          state.advanceTimer = setTimeout(() => {
+            if (state.currentIndex < state.items.length - 1) {
+              state.currentIndex += 1;
+              renderQuestion();
+            }
+          }, 220);
+        }
+      }
+
+      // Shared scoring helpers
+      function getEffectiveScore(q, answers) {
+        const defaultVal = q.options.reduce((m, o) => Math.min(m, o.value), q.options[0].value);
+        const raw = answers[q.id] !== undefined ? answers[q.id] : defaultVal;
+        if (q.reverse) {
+          const maxOpt = q.options.reduce((m, o) => Math.max(m, o.value), 0);
+          const minOpt = q.options.reduce((m, o) => Math.min(m, o.value), 0);
+          return (maxOpt + minOpt) - raw;
+        }
+        return raw;
+      }
+
+      function extractTopSymptoms(questions, answers, highCutoff, lowCutoff, isPositiveScale) {
+        if (isPositiveScale) {
+          const strengths = questions.filter((q) => getEffectiveScore(q, answers) >= 3).map((q) => `${q.tag}（优势）`);
+          if (strengths.length >= 3) return strengths.slice(0, 6);
+          const gaps = questions.filter((q) => getEffectiveScore(q, answers) <= 1).map((q) => `${q.tag}（待提升）`);
+          return [...strengths, ...gaps].slice(0, 6);
+        }
+        const high = questions.filter((q) => getEffectiveScore(q, answers) >= highCutoff).map((q) => q.tag);
+        if (high.length > 0) return high.slice(0, 6);
+        if (lowCutoff !== null) {
+          return questions.filter((q) => getEffectiveScore(q, answers) >= lowCutoff).slice(0, 4).map((q) => `${q.tag}（偶有/轻度）`);
+        }
+        return [];
+      }
+
+      function evaluateThresholdScale(dim, answers, cfg) {
+        const scale = SCALES[dim];
+        const total = scale.questions.reduce((s, q) => s + getEffectiveScore(q, answers), 0);
+        const minScore = cfg.minScore || 0;
+        const pct = Math.min(100, Math.max(0, Math.round(((total - minScore) / (cfg.maxScore - minScore)) * 100)));
+        const topSymptoms = extractTopSymptoms(scale.questions, answers, cfg.highCutoff, cfg.lowCutoff, Boolean(scale.isPositive));
+        const tier = cfg.tiers.find((t) => total <= t.max) || cfg.tiers[cfg.tiers.length - 1];
+
+        let safetyTriggered = false;
+        if (dim === 'phq' && (answers['phq_9'] || 0) >= 1) safetyTriggered = true;
+        if (dim === 'msibpd' && (answers['msibpd_2'] || 0) >= 1) safetyTriggered = true;
+
+        return {
+          dim,
+          conditionName: scale.conditionName,
+          scaleName: scale.name,
+          fullName: scale.fullName,
+          subtitle: cfg.subtitle,
+          isPositive: Boolean(scale.isPositive),
+          total,
+          min: minScore,
+          max: cfg.maxScore,
+          pct,
+          safetyTriggered,
+          level: tier.level,
+          tierClass: tier.tierClass,
+          segCount: tier.segCount,
+          totalSegs: cfg.totalSegs,
+          suspectedStatus: tier.suspectedStatus,
+          suspectedLabel: tier.suspectedLabel,
+          severityLabel: tier.severityLabel,
+          severityAnalysis: typeof tier.severityAnalysis === 'function' ? tier.severityAnalysis(total) : tier.severityAnalysis,
+          topSymptoms,
+          desc: tier.desc,
+          advice: tier.advice
+        };
+      }
+
+      function evaluateMDQ(answers) {
+        let symptomCount = 0;
+        const yesTags = [];
+        for (let i = 1; i <= 13; i++) {
+          if (answers[`mdq_${i}`] === 1) {
+            symptomCount += 1;
+            const qObj = SCALES.mdq.questions[i - 1];
+            if (qObj && qObj.tag) yesTags.push(qObj.tag);
+          }
+        }
+        const topSymptoms = yesTags.length > 5 ? [...yesTags.slice(0, 5), `等共 ${yesTags.length} 项`] : yesTags;
+        const clusterYes = answers['mdq_14'] === 1;
+        const impactScore = answers['mdq_15'] !== undefined ? answers['mdq_15'] : 0;
+        const impactLabels = ['没有问题', '轻微问题', '中度问题', '严重问题'];
+
+        let status, level, tierClass, segCount, desc, advice;
+        let suspectedStatus, suspectedLabel, severityLabel, severityAnalysis;
+
+        if (symptomCount >= 7 && clusterYes && impactScore >= 2) {
+          status = 'positive';
+          level = '高涨波动线索明显';
+          tierClass = 'level-high';
+          const isSevere = impactScore >= 3 || symptomCount >= 10;
+          segCount = isSevere ? 4 : 3;
+          suspectedStatus = isSevere ? 'high' : 'yes';
+          suspectedLabel = isSevere ? '明显偏高 · 建议尽快就医' : '达初筛线 · 建议专业评估';
+          severityLabel = isSevere ? '重度' : '中度';
+          severityAnalysis = isSevere
+            ? `您的回答符合 MDQ 筛查参考标准（13 项中符合 ${symptomCount} 项、同发且造成“${impactLabels[impactScore]}”），提示既往情绪高涨/精力亢奋阶段的波动较突出，非常建议携带记录由精神心理科医生协助鉴别。`
+            : `您的回答符合 MDQ 筛查参考标准（13 项中符合 ${symptomCount} 项、同发且造成“${impactLabels[impactScore]}”），属于中度波动线索，建议由精神心理专科医生结合情绪高低起伏史进一步评估。`;
+          desc = `您在 13 项情绪高涨/亢奋表现中符合 ${symptomCount} 项，且多项曾同一时期出现，并造成了“${impactLabels[impactScore]}”。这提示您过往可能经历过较为明显的情绪高涨阶段。`;
+          advice = [
+            '量表筛查只是一条参考线索，并非诊断结论，建议携带本记录前往精神心理专科进一步面诊评估。',
+            '就诊时务必完整说明过往“精力亢奋、睡眠减少、思维飞快或冲动”的时期，而不仅只谈低落期。',
+            '切勿自行服用抗抑郁药物，以免在双相体质下诱发情绪波动加剧。'
+          ];
+        } else if (symptomCount >= 7 || (symptomCount >= 5 && clusterYes && impactScore >= 1)) {
+          status = 'borderline';
+          level = '存在部分情绪高涨 / 波动线索';
+          tierClass = 'level-mild';
+          segCount = 2;
+          suspectedStatus = 'borderline';
+          suspectedLabel = '略有波动线索 · 可持续观察';
+          severityLabel = '轻度';
+          severityAnalysis = `符合 ${symptomCount} 项高涨期表现（同发：${clusterYes ? '是' : '否'}，影响：${impactLabels[impactScore]}），尚未同时满足筛查三联参考条件，但显示出一定的情绪起伏线索，适合保持规律作息与自我观察。`;
+          desc = `您符合 ${symptomCount} 项情绪高涨相关表现（同发：${clusterYes ? '是' : '否'}，生活影响：${impactLabels[impactScore]}）。虽未达到完整筛查参考线，但提示情绪曾有较高能量波动。`;
+          advice = ['建议记录近期 2–4 周的情绪、睡眠时长与精力变化（可使用本工具「情绪睡眠打卡」）。'];
+        } else {
+          status = 'low';
+          level = '情绪高涨线索较少';
+          tierClass = 'level-ok';
+          segCount = 1;
+          suspectedStatus = 'no';
+          suspectedLabel = '状态平稳 · 风险较低';
+          severityLabel = '无明显困扰';
+          severityAnalysis = `仅符合 ${symptomCount} 项高涨期表现（同发：${clusterYes ? '是' : '否'}，影响：${impactLabels[impactScore]}），未达到情绪高涨波动筛查参考线，当前无明显躁狂/轻躁狂线索。`;
+          desc = `您在 13 项高涨期表现中符合 ${symptomCount} 项（同发：${clusterYes ? '是' : '否'}，生活影响：${impactLabels[impactScore]}），整体情绪起伏相对平缓。`;
+          advice: ['保持规律作息，避免长期熬夜透支精力。'];
+        }
+
+        let radarPct = Math.round((symptomCount / 13) * 70);
+        if (clusterYes) radarPct += 15;
+        radarPct += impactScore * 5;
+        radarPct = Math.min(100, Math.max(0, radarPct));
+
+        return {
+          dim: 'mdq', conditionName: SCALES.mdq.conditionName, scaleName: SCALES.mdq.name, fullName: SCALES.mdq.fullName,
+          subtitle: '依据症状项数（≥7）、同一时期共发（是）及功能影响（中/重度）综合评估',
+          status, symptomCount, clusterYes, impactScore, impactLabel: impactLabels[impactScore],
+          pct: radarPct, level, tierClass, segCount, totalSegs: 4,
+          suspectedStatus, suspectedLabel, severityLabel, severityAnalysis, topSymptoms, desc, advice
+        };
+      }
+
+      function evaluateASRS(answers) {
+        let positiveCount = 0;
+        let totalScore = 0;
+        const posTags = [];
+
+        SCALES.asrs.questions.forEach((q) => {
+          const val = answers[q.id] !== undefined ? answers[q.id] : 0;
+          totalScore += val;
+          if (val >= q.threshold) {
+            positiveCount += 1;
+            posTags.push(q.tag);
+          }
+        });
+
+        let status, level, tierClass, segCount, desc, advice;
+        let suspectedStatus, suspectedLabel, severityLabel, severityAnalysis;
+
+        if ((positiveCount >= 5 && totalScore >= 17) || positiveCount === 6) {
+          status = 'positive'; level = '注意力困扰较显著'; tierClass = 'level-high'; segCount = 4;
+          suspectedStatus = 'high'; suspectedLabel = '明显偏高 · 建议尽快就医'; severityLabel = '重度';
+          severityAnalysis = `WHO ASRS-6 达标项为 ${positiveCount}/6 项（总分 ${totalScore}/24），高于初筛参考线（≥4 项），提示注意力分散、拖延或静坐困难已较密集地影响日常效率，建议由专科医生协助评估。`;
+          desc = `您在 6 项核心注意力与多动条目的作答中共有 ${positiveCount} 项达到高频率阈值，可能明显影响了工作收尾、时间规划和专注持续性。`;
+          advice = ['建议前往设有成人 ADHD 专病门诊的精神心理科进行系统访谈评估（需结合童年期注意力表现回顾）。', '善用外部结构化工具（番茄钟、可视化清单、固定物理归位）减少记忆与启动负荷。'];
+        } else if (positiveCount >= 4) {
+          status = 'positive'; level = '注意力困扰达到参考线'; tierClass = 'level-mod'; segCount = 3;
+          suspectedStatus = 'yes'; suspectedLabel = '达初筛线 · 建议专业评估'; severityLabel = '中度';
+          severityAnalysis = `WHO ASRS-6 达标项为 ${positiveCount}/6 项（初筛参考线 ≥4 项），总分 ${totalScore}/24，属于中度注意力/执行力困扰，建议专业鉴别是否受焦虑、失眠或双相干扰。`;
+          desc = `您共有 ${positiveCount} 项达到 WHO 成人注意力参考阈值，近半年内在执行规划、拖延或坐立不安方面存在较多困扰。`;
+          advice = ['由于抑郁、焦虑和双相情绪也会引起严重分心与拖延，建议由专业医生为您区分是原发 ADHD 还是情绪继发的注意力下降。'];
+        } else if (positiveCount >= 2 || totalScore >= 10) {
+          status = 'borderline'; level = '轻度注意力波动倾向'; tierClass = 'level-mild'; segCount = 2;
+          suspectedStatus = 'borderline'; suspectedLabel = '略有倾向 · 建议日常留意'; severityLabel = '轻度';
+          severityAnalysis = `ASRS-6 达标项为 ${positiveCount}/6 项（未达 4 项参考线），总分 ${totalScore}/24，提示存在一定程度的拖延、健忘或分心，属于轻度观察水平。`;
+          desc = '您近期在专注持续或条理规划上偶有吃力，往往与睡眠不足、信息碎片化或压力偏高有关。';
+          advice = ['减少多任务并行与睡前刷手机干扰，保证夜间睡眠充足往往能显著恢复专注力。'];
+        } else {
+          status = 'low'; level = '注意力表现总体平稳'; tierClass = 'level-ok'; segCount = 1;
+          suspectedStatus = 'no'; suspectedLabel = '状态平稳 · 风险较低'; severityLabel = '无明显困扰';
+          severityAnalysis = `ASRS-6 达标项为 ${positiveCount}/6 项（总分 ${totalScore}/24），低于初筛参考阈值，注意力维持与执行规划总体正常。`;
+          desc = '过去半年内您未显现明显的注意缺陷或多动冲动筛查特征。';
+          advice = ['继续保持有条理的日程与休息节奏即可。'];
+        }
+
+        const pct = Math.min(100, Math.round((positiveCount / 6) * 65 + (totalScore / 24) * 35));
+        const topSymptoms = posTags.length > 0 ? posTags : extractTopSymptoms(SCALES.asrs.questions, answers, 2, 1, false);
+
+        return {
+          dim: 'asrs', conditionName: SCALES.asrs.conditionName, scaleName: SCALES.asrs.name, fullName: SCALES.asrs.fullName,
+          subtitle: '依据 WHO ASRS-6 各题特定阈值统计达标项数（≥4 项达到参考线）',
+          status, positiveCount, total: totalScore, max: 24, pct, level, tierClass, segCount, totalSegs: 4,
+          suspectedStatus, suspectedLabel, severityLabel, severityAnalysis, topSymptoms, desc, advice
+        };
+      }
+
+      function evaluateDimension(dim, answers) {
+        if (dim === 'mdq') return evaluateMDQ(answers);
+        if (dim === 'asrs') return evaluateASRS(answers);
+        return evaluateThresholdScale(dim, answers, SCALE_CONFIGS[dim]);
+      }
+
+      function buildDynamicRadarSVG(riskResults) {
+        const cx = 155, cy = 148, maxR = 88, n = riskResults.length;
+        const axes = riskResults.map((r, i) => ({
+          label: SCALES[r.dim].shortName.split(' ')[0], pct: r.pct, color: SCALES[r.dim].color, angleDeg: -90 + (360 / n) * i
+        }));
+        function pointAt(angleDeg, ratio) {
+          const rad = (angleDeg * Math.PI) / 180;
+          return { x: +(cx + maxR * ratio * Math.cos(rad)).toFixed(1), y: +(cy + maxR * ratio * Math.sin(rad)).toFixed(1) };
+        }
+        const rings = [0.25, 0.5, 0.75, 1.0].map((r) =>
+          `<polygon points="${axes.map((a) => { const p = pointAt(a.angleDeg, r); return `${p.x},${p.y}`; }).join(' ')}" fill="none" stroke="var(--border-strong)" stroke-width="1"/>`
+        ).join('');
+        const spokes = axes.map((a) => {
+          const p = pointAt(a.angleDeg, 1);
+          return `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="var(--border-strong)" stroke-width="1"/>`;
+        }).join('');
+        const valuePoints = axes.map((a) => pointAt(a.angleDeg, Math.max(0.08, a.pct / 100)));
+        const polyPts = valuePoints.map((p) => `${p.x},${p.y}`).join(' ');
+        const dots = valuePoints.map((p, idx) => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${axes[idx].color}" stroke="#FFFFFF" stroke-width="2"/>`).join('');
+        const labels = axes.map((a) => {
+          const p = pointAt(a.angleDeg, 1.24);
+          return `<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="var(--text)">${a.label} ${a.pct}%</text>`;
+        }).join('');
+
+        return `<svg width="310" height="290" viewBox="0 0 310 296" role="img" aria-label="多维情绪与症状指数雷达图">${rings}${spokes}<polygon points="${polyPts}" fill="rgba(42, 123, 118, 0.24)" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+      }
+
+      function renderMeter(segCount, totalSegs, isPositive) {
+        const classes = isPositive
+          ? ['high', 'mild', 'ok', 'ok']
+          : totalSegs === 3 ? ['ok', 'mild', 'high'] : totalSegs === 4 ? ['ok', 'mild', 'mod', 'high'] : ['ok', 'mild', 'mod', 'high', 'high'];
+        let html = '<div class="severity-meter" aria-hidden="true">';
+        for (let i = 0; i < totalSegs; i++) {
+          html += `<div class="meter-seg ${i < segCount ? `active ${classes[i]}` : ''}"></div>`;
+        }
+        return html + '</div>';
+      }
+
+      function renderReport() {
+        const results = {};
+        state.selectedDims.forEach((dim) => { results[dim] = evaluateDimension(dim, state.answers); });
+        state.lastResults = results;
+        const orderedResults = state.selectedDims.map((d) => results[d]).filter(Boolean);
+
+        let html = '';
+
+        // 1. Safety crisis banner if PHQ-9 item 9 >= 1 or MSI-BPD item 2 == 1
+        const phqSafety = Boolean(results.phq && results.phq.safetyTriggered);
+        const msiSafety = Boolean(results.msibpd && results.msibpd.safetyTriggered);
+        if (phqSafety || msiSafety) {
+          html += `
+            <div class="crisis-card" role="alert">
+              <h2>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-4.35-9.33-8.66C.98 9.21 2.52 5.2 6.08 4.3A5.4 5.4 0 0 1 12 6.42a5.4 5.4 0 0 1 5.92-2.12c3.56.9 5.1 4.91 3.41 8.04C19 16.65 12 21 12 21z"/>
+                </svg>
+                重要关怀：请优先照顾好您的生命安全
+              </h2>
+              <p>注意到您在测评中提到过“伤害自己或消极轻生”的念头或经历。当痛苦超出承受时，出现这样的念头往往是您在呼唤帮助，并不代表事情没有转机。现在就可以联系身边的亲友，或拨打下方 24 小时免费心理援助热线：</p>
+              <div class="hotline-grid">
+                <div class="hotline-item"><strong>12356</strong>全国统一心理援助热线（24小时）</div>
+                <div class="hotline-item"><strong>400-161-9995</strong>希望 24 生命危机干预热线</div>
+                <div class="hotline-item"><strong>010-82951332</strong>北京心理危机研究与干预中心</div>
+                <div class="hotline-item"><strong>120</strong>紧急医疗救助 / 立即前往医院急诊</div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. Header Card
+        const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
+        html += `
+          <div class="card report-header-card">
+            <div>
+              <h1 id="report-heading">多维心理健康全景自评报告</h1>
+              <p>生成时间：${nowStr} · 已测 ${orderedResults.length} 个模块（共 ${state.items.length} 题）</p>
+            </div>
+            <div class="report-actions">
+              <button type="button" class="btn btn-primary" id="btn-save-history">${state.lastSavedSnapshot ? '已保存本次记录 ✓' : '保存到本机复测记录'}</button>
+              <button type="button" class="btn btn-secondary" id="btn-go-relief">🌿 去减压舱缓一缓</button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-report">复制摘要</button>
+              <button type="button" class="btn btn-secondary" id="btn-print-report">打印 / 存PDF</button>
+              <button type="button" class="btn btn-ghost" id="btn-retake">重新测评</button>
+            </div>
+          </div>
+        `;
+
+        // 3. Summary Table Card
+        html += `
+          <div class="card summary-table-card">
+            <h2>各维度状态倾向与困扰程度总览</h2>
+            <p class="summary-table-sub">为您温和梳理已测各维度的“评估倾向”与“困扰程度”参考（提示达初筛线不代表确诊，仅协助您了解当下负荷）：</p>
+            <div class="summary-grid">
+              ${orderedResults.map((r) => `
+                <div class="summary-box dim-${r.dim}">
+                  <div class="summary-box-title">${r.conditionName}</div>
+                  <div class="summary-kv">
+                    <span class="k">${r.isPositive ? '保护力状态' : '评估倾向'}</span>
+                    <span class="level-pill ${r.tierClass}" style="margin-top:0">${r.suspectedLabel}</span>
+                  </div>
+                  <div class="summary-kv">
+                    <span class="k">${r.isPositive ? '韧性水平' : '困扰程度'}</span>
+                    <strong>${r.severityLabel}</strong>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <p class="summary-note">* 注：上述评估基于国际通用自评量表参考线推导，仅供自我觉察与就医沟通参考，最终结论请由精神心理科医生面诊判断。</p>
+          </div>
+        `;
+
+        // 4. Visualization Overview
+        const riskResults = orderedResults.filter((r) => !r.isPositive);
+        if (riskResults.length >= 3 && riskResults.length <= 6) {
+          html += `
+            <div class="card radar-card">
+              <div class="radar-wrap">${buildDynamicRadarSVG(riskResults)}</div>
+              <div class="radar-legend">
+                <h3>多维风险强度雷达图</h3>
+                <p>图形将已测风险维度的作答强度映射至 0%–100%，直观对比哪项困扰最为突出：</p>
+                ${riskResults.map((r) => `
+                  <div class="mini-stat-row">
+                    <span>${r.conditionName}</span>
+                    <strong>${r.severityLabel}（${r.pct}%）</strong>
+                  </div>
+                `).join('')}
+                ${results.cdrisc ? `
+                  <div class="mini-stat-row" style="border-color:var(--accent-border);background:var(--ok-soft)">
+                    <span>正向心理韧性（保护力）</span>
+                    <strong>${results.cdrisc.total} / 40 分 · ${results.cdrisc.severityLabel}</strong>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        } else if (riskResults.length > 6) {
+          const sortedRisks = [...riskResults].sort((a, b) => b.pct - a.pct);
+          html += `
+            <div class="card">
+              <h2 style="margin:0 0 4px;font-size:1.12rem;">多维困扰强度全景排序（由高到低）</h2>
+              <p style="margin:0 0 12px;font-size:0.85rem;color:var(--text-muted);">以下条形图展示各维度的标准化强度占比（0%–100%），帮助一眼锁定最需优先关照的方向：</p>
+              <div class="bar-overview-list">
+                ${sortedRisks.map((r) => `
+                  <div class="bar-overview-row dim-${r.dim}">
+                    <span style="font-weight:600">${r.conditionName}</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, r.pct)}%"></div></div>
+                    <span style="text-align:right;font-weight:700;color:var(--text-secondary)">${r.severityLabel} · ${r.pct}%</span>
+                  </div>
+                `).join('')}
+                ${results.cdrisc ? `
+                  <div class="bar-overview-row dim-cdrisc" style="margin-top:8px;padding-top:10px;border-top:1px dashed var(--border)">
+                    <span style="font-weight:700;color:var(--ok)">正向 · 心理韧性保护力</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, results.cdrisc.pct)}%"></div></div>
+                    <span style="text-align:right;font-weight:700;color:var(--ok)">${results.cdrisc.severityLabel} · ${results.cdrisc.pct}%</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // 5. Cross-dimension insights (9 rules)
+        const crossNotes = [];
+        if (results.gad && results.phq && results.gad.total >= 10 && results.phq.total >= 10) {
+          crossNotes.push({ alert: false, title: '1. 焦虑与抑郁共存提示',
+            text: '您在焦虑（GAD-7 ≥ 10）与抑郁（PHQ-9 ≥ 10）两个维度均达到中度及以上水平。临床中焦虑与抑郁常相伴发生、相互放大，建议就医时向医生同时说明两方面困扰，制定整体干预方案。' });
+        }
+        if (results.phq && results.mdq && results.phq.total >= 10 && (results.mdq.status === 'positive' || results.mdq.status === 'borderline')) {
+          crossNotes.push({ alert: true, title: '2. 重要鉴别提示：抑郁伴双相情绪线索',
+            text: '您在抑郁维度达中度及以上（PHQ-9 ≥ 10），同时双相筛查有阳性或边缘线索。双相抑郁期与普通抑郁表现相似，但若单用抗抑郁药可能诱发情绪波动。强烈建议至精神心理科鉴别，务必切勿自行服药，面诊时请主动讲述既往“精力高涨、睡得很少却不累”的时期。' });
+        }
+        if (results.mdq && results.asrs && (results.mdq.status === 'positive' || results.mdq.status === 'borderline') && results.asrs.status === 'positive') {
+          crossNotes.push({ alert: true, title: '3. 双相线索与成人 ADHD 鉴别提示',
+            text: '双相（MDQ）与成人注意力（ASRS-6）在“易分心、思绪跳跃、话多坐不住、冲动消费”等表现上存在重叠，但双相呈发作性波动而 ADHD 多从童年持续至今。面诊时可请医生结合成长史协助鉴别或评估共病。' });
+        }
+        if (results.isi && results.isi.total >= 15 && ((results.gad && results.gad.total >= 10) || (results.phq && results.phq.total >= 10) || (results.mdq && results.mdq.status === 'positive'))) {
+          crossNotes.push({ alert: false, title: '4. 睡眠与情绪双向恶性循环提示',
+            text: '您同时存在中重度失眠（ISI ≥ 15）与明显情绪/心境波动。长期失眠会直接削弱情绪调节能力，而在双相倾向者中连续缺觉更是诱发情绪剧烈波动的高危触发点，稳定睡眠节律是当前改善的核心突破口。' });
+        }
+        if (results.phq15 && results.phq15.total >= 10) {
+          crossNotes.push({ alert: false, title: '5. 躯体化与心身交互提示',
+            text: '您的躯体化症状指数偏高（PHQ-15 ≥ 10）。若尚未针对胸闷、胃痛、头晕或疼痛做过常规内科检查，请先排查器质性疾病；若检查结果正常却仍长期不适，说明压力或情绪正在通过身体表达。' });
+        }
+        if (results.pss && results.cdrisc && results.pss.total >= 27 && results.cdrisc.total <= 22) {
+          crossNotes.push({ alert: true, title: '6. 高压力过载 + 心理韧性耗竭预警',
+            text: '您的主观压力处于高度过载区间（PSS-10 ≥ 27），同时心理韧性资源已偏低（CD-RISC-10 ≤ 22），呈现“外部高压、内部耗竭”的脆弱窗口。现阶段不宜再靠强逼自己撑下去，请务必先减负休整并争取外界支持。' });
+        }
+        if (results.ptsd && results.ptsd.total >= 3 && ((results.gad && results.gad.total >= 10) || (results.phq && results.phq.total >= 10) || (results.isi && results.isi.total >= 15))) {
+          crossNotes.push({ alert: true, title: '7. 创伤应激关联提示',
+            text: '您的创伤后应激初筛达到参考线（PC-PTSD-5 ≥ 3），同时伴随中重度焦虑、抑郁或失眠。这些持续的紧张、噩梦或低落很可能源于尚未消化处理的创伤经历，建议向专业人士说明过往经历以获取更有针对性的创伤疗愈支持。' });
+        }
+        if (results.mdq && results.msibpd && (results.mdq.status === 'positive' || results.mdq.status === 'borderline') && results.msibpd.total >= 7) {
+          crossNotes.push({ alert: true, title: '8. 双相波动与情绪敏感（MSI-BPD）鉴别提示',
+            text: '您在双相（MDQ）和情绪敏感（MSI-BPD ≥ 7）两个维度均有较高信号。临床中两者都会出现情绪急躁、冲动和情绪落差，但双相更偏向持续数天至数周的精力/睡眠节律周期变化，而情绪敏感更常在数小时内受人际触发剧烈起伏。面诊时请同时携带两项记录协助医生鉴别。' });
+        }
+        if (results.sassv && results.sassv.total >= 32 && ((results.isi && results.isi.total >= 15) || (results.asrs && results.asrs.status === 'positive'))) {
+          crossNotes.push({ alert: false, title: '9. 睡前手机依赖与失眠/专注力联动提示',
+            text: '您的手机依赖得分达到参考线（SAS-SV ≥ 32），同时伴随明显失眠或白天注意力分散。睡前蓝光刺激与碎片化信息刷屏会延迟褪黑素分泌并消耗次日专注力，优先执行睡前 45 分钟物理隔绝手机往往能同时改善睡眠和白天效率。' });
+        }
+
+        if (crossNotes.length > 0) {
+          html += `
+            <div class="card cross-card">
+              <h2 style="margin:0 0 4px;font-size:1.1rem;">多维交叉鉴别洞察</h2>
+              <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);">结合各模块得分的临床关联分析，供您与专业医生或咨询师沟通时重点参考：</p>
+              ${crossNotes.map((n) => `<div class="cross-item ${n.alert ? 'alert' : ''}"><strong>${n.title}</strong><div>${n.text}</div></div>`).join('')}
+            </div>
+          `;
+        }
+
+        // 6. Individual detail cards
+        orderedResults.forEach((r) => {
+          const chipsHtml = r.topSymptoms.length > 0
+            ? `<div class="symptom-chips">${r.topSymptoms.map((t) => `<span class="symptom-chip">${t}</span>`).join('')}</div>`
+            : `<div class="diag-text">${r.isPositive ? '各项保护力表现较为均衡。' : '本次未勾选到明显高频或突出表现。'}</div>`;
+
+          const scoreHtml = r.dim === 'mdq'
+            ? `<span class="level-pill ${r.tierClass}">${r.level}</span>`
+            : `<div class="score-big">${r.total} <span class="denom">/ ${r.max} 分</span></div><span class="level-pill ${r.tierClass}">${r.level}</span>`;
+
+          const mdqExtra = r.dim === 'mdq' ? `
+            <div class="mdq-metrics">
+              <div class="mdq-metric-box"><span class="k">第 1–13 题符合项数</span><strong>${r.symptomCount} / 13 项</strong></div>
+              <div class="mdq-metric-box"><span class="k">第 14 题同一时期发生</span><strong>${r.clusterYes ? '是' : '否'}</strong></div>
+              <div class="mdq-metric-box"><span class="k">第 15 题生活影响程度</span><strong>${r.impactLabel}</strong></div>
+            </div>
+          ` : '';
+
+          const asrsExtra = r.dim === 'asrs' ? `
+            <div class="mdq-metrics">
+              <div class="mdq-metric-box"><span class="k">WHO 达标项数</span><strong>${r.positiveCount} / 6 项（≥4 项达参考线）</strong></div>
+              <div class="mdq-metric-box"><span class="k">6 题原始总分</span><strong>${r.total} / 24 分</strong></div>
+              <div class="mdq-metric-box"><span class="k">时间窗范围</span><strong>过去六个月</strong></div>
+            </div>
+          ` : '';
+
+          html += `
+            <div class="card result-card dim-${r.dim}">
+              <div class="result-head">
+                <div class="result-title-wrap">
+                  <span class="dim-badge dim-${r.dim}">${r.scaleName}</span>
+                  <h2>${r.conditionName}评估</h2>
+                  <div class="scale-name">${r.subtitle}</div>
+                </div>
+                <div class="score-box">${scoreHtml}</div>
+              </div>
+              ${renderMeter(r.segCount, r.totalSegs, r.isPositive)}
+              ${mdqExtra}
+              ${asrsExtra}
+              <div class="diagnosis-panel">
+                <div class="diag-cell">
+                  <span class="diag-label">${r.isPositive ? '保护力状态' : `${r.conditionName}评估倾向`}</span>
+                  <div><span class="level-pill ${r.tierClass}" style="margin-top:2px">${r.suspectedLabel}</span></div>
+                </div>
+                <div class="diag-cell">
+                  <span class="diag-label">${r.isPositive ? '韧性水平' : '困扰程度分析'}</span>
+                  <div class="diag-value">${r.severityLabel}</div>
+                </div>
+                <div class="diag-cell full">
+                  <span class="diag-label">${r.isPositive ? '状态详情解读' : '困扰详情解读'}</span>
+                  <div class="diag-text">${r.severityAnalysis}</div>
+                </div>
+                <div class="diag-cell full">
+                  <span class="diag-label">${r.isPositive ? '优势与待加强项' : '本次突出表现'}</span>
+                  ${chipsHtml}
+                </div>
+              </div>
+              <div class="result-body">
+                <p>${r.desc}</p>
+                <ul class="advice-list">${r.advice.map((a) => `<li>${a}</li>`).join('')}</ul>
+              </div>
+            </div>
+          `;
+        });
+
+        // 7. Collapsible breakdown
+        html += `
+          <details class="card breakdown-card">
+            <summary>
+              <span>查看逐题作答明细（共 ${state.items.length} 题，便于打印带给医生参考）</span>
+              <span style="font-size:0.84rem;color:var(--primary);font-weight:600;">展开 / 收起 ▾</span>
+            </summary>
+            ${state.selectedDims.map((dim) => {
+              const scale = SCALES[dim];
+              return `
+                <div class="breakdown-group">
+                  <h3>${scale.fullName}</h3>
+                  <table class="breakdown-table">
+                    <tbody>
+                      ${scale.questions.map((q, idx) => {
+                        const ansVal = state.answers[q.id];
+                        const opt = q.options.find((o) => o.value === ansVal);
+                        return `<tr><th>#${idx + 1}</th><td>${q.text}</td><td class="ans">${opt ? opt.label : '未作答'}</td></tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            }).join('')}
+          </details>
+        `;
+
+        reportStack.innerHTML = html;
+
+        const saveBtn = document.getElementById('btn-save-history');
+        if (state.lastSavedSnapshot) saveBtn.disabled = true;
+        saveBtn.addEventListener('click', () => saveAssessmentToHistory(results, saveBtn));
+        document.getElementById('btn-go-relief').addEventListener('click', () => switchView('relief'));
+        document.getElementById('btn-copy-report').addEventListener('click', () => copyReportText(results));
+        document.getElementById('btn-print-report').addEventListener('click', () => window.print());
+        document.getElementById('btn-retake').addEventListener('click', () => {
+          state.answers = {};
+          state.currentIndex = 0;
+          state.lastResults = null;
+          state.lastSavedSnapshot = false;
+          switchView('welcome');
+        });
+      }
+
+      function saveAssessmentToHistory(results, btn) {
+        if (state.lastSavedSnapshot) return;
+        const history = readStore(STORAGE_KEYS.history, []);
+        const snapshot = {
+          id: `rec_${Date.now()}`,
+          timestamp: Date.now(),
+          dateStr: new Date().toLocaleString('zh-CN', { hour12: false }),
+          dims: [...state.selectedDims],
+          metrics: {}
+        };
+        state.selectedDims.forEach((dim) => {
+          const r = results[dim];
+          if (!r) return;
+          snapshot.metrics[dim] = {
+            pct: r.pct,
+            total: dim === 'mdq' ? r.symptomCount : r.total,
+            max: dim === 'mdq' ? 13 : r.max,
+            severityLabel: r.severityLabel,
+            suspectedLabel: r.suspectedLabel
+          };
+        });
+        history.push(snapshot);
+        if (writeStore(STORAGE_KEYS.history, history)) {
+          state.lastSavedSnapshot = true;
+          btn.textContent = '已保存本次记录 ✓';
+          btn.disabled = true;
+          showToast('已保存到「本机复测趋势」，可随时对比或清空');
+        } else {
+          showToast('保存失败，当前浏览器环境可能限制了本地存储');
+        }
+      }
+
+      function copyReportText(results) {
+        const lines = ['【心理健康多维全景自评摘要】'];
+        lines.push(`测评时间：${new Date().toLocaleString('zh-CN', { hour12: false })}`);
+        state.selectedDims.forEach((dim) => {
+          const r = results[dim];
+          if (!r) return;
+          if (dim === 'mdq') {
+            lines.push(`- ${r.conditionName}（MDQ）：符合 ${r.symptomCount}/13 项（同发=${r.clusterYes ? '是' : '否'}，影响=${r.impactLabel}）｜倾向：${r.suspectedLabel}｜程度：${r.severityLabel}`);
+          } else if (dim === 'asrs') {
+            lines.push(`- ${r.conditionName}（ASRS-6）：达标 ${r.positiveCount}/6 项（总分 ${r.total}/24）｜倾向：${r.suspectedLabel}｜程度：${r.severityLabel}`);
+          } else {
+            lines.push(`- ${r.conditionName}（${SCALES[dim].shortName}）：${r.total}/${r.max} 分｜倾向：${r.suspectedLabel}｜程度：${r.severityLabel}`);
+          }
+        });
+        if ((results.phq && results.phq.safetyTriggered) || (results.msibpd && results.msibpd.safetyTriggered)) {
+          lines.push('! 安全提醒：存在自伤或轻生相关提示，请及时联系亲友或拨打全国心理援助热线 12356。');
+        }
+        lines.push('说明：本自评仅作心理健康自我觉察参考，不构成医疗诊断。');
+        const text = lines.join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('已复制文字报告摘要到剪贴板'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制文字报告摘要到剪贴板');
+        } catch (err) {
+          showToast('复制失败，请尝试使用“打印 / 存PDF”');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // === Relief Cabin Logic ===
+      const BREATH_MODES = {
+        '478': {
+          name: '4-7-8 助眠放松',
+          phases: [
+            { label: '缓慢吸气', sec: 4, scale: 1.48, hint: '用鼻子缓慢而深沉地吸气…' },
+            { label: '轻柔屏息', sec: 7, scale: 1.48, hint: '轻轻屏住呼吸，肩膀放松下沉…' },
+            { label: '缓缓呼气', sec: 8, scale: 0.92, hint: '像吹羽毛一样用嘴缓慢吐尽气息…' }
+          ]
+        },
+        box: {
+          name: '4-4-4-4 箱式平复',
+          phases: [
+            { label: '平稳吸气', sec: 4, scale: 1.44, hint: '平稳吸气，感受腹部微微鼓起…' },
+            { label: '屏息保持', sec: 4, scale: 1.44, hint: '保持安静，无需紧绷…' },
+            { label: '缓慢呼气', sec: 4, scale: 0.94, hint: '慢慢呼出气体，释放胸口紧张…' },
+            { label: '屏息停顿', sec: 4, scale: 0.94, hint: '在下一轮吸气前安静停留片刻…' }
+          ]
+        },
+        '46': {
+          name: '4-6 柔和减压',
+          phases: [
+            { label: '轻柔吸气', sec: 4, scale: 1.42, hint: '吸气时间短而温和，不必吸得太满…' },
+            { label: '拉长呼气', sec: 6, scale: 0.92, hint: '拉长呼气，让心率随呼气自然慢下来…' }
+          ]
+        }
+      };
+
+      const breathOrb = document.getElementById('breath-orb');
+      const breathPhaseEl = document.getElementById('breath-phase');
+      const breathSecEl = document.getElementById('breath-sec');
+      const breathHintEl = document.getElementById('breath-hint');
+      const btnBreathToggle = document.getElementById('btn-breath-toggle');
+      const btnBreathReset = document.getElementById('btn-breath-reset');
+
+      function updateBreathUI() {
+        const cfg = BREATH_MODES[breathState.mode];
+        const phase = cfg.phases[breathState.phaseIdx];
+        breathPhaseEl.textContent = breathState.running ? phase.label : '准备就绪';
+        breathSecEl.textContent = breathState.running ? `${breathState.secLeft}s` : '—';
+        breathHintEl.textContent = breathState.running
+          ? `${phase.hint}（已完成 ${breathState.cycles} 轮）`
+          : `当前模式：${cfg.name}，点击「开始引导」跟随呼吸`;
+        breathOrb.style.transform = breathState.running ? `scale(${phase.scale})` : 'scale(1)';
+        breathOrb.style.transitionDuration = breathState.running ? `${Math.min(1.8, phase.sec * 0.4)}s` : '0.4s';
+      }
+
+      function startBreathing() {
+        const cfg = BREATH_MODES[breathState.mode];
+        breathState.running = true;
+        breathState.phaseIdx = 0;
+        breathState.secLeft = cfg.phases[0].sec;
+        btnBreathToggle.textContent = '暂停引导';
+        updateBreathUI();
+
+        clearInterval(breathInterval);
+        breathInterval = setInterval(() => {
+          breathState.secLeft -= 1;
+          if (breathState.secLeft <= 0) {
+            breathState.phaseIdx += 1;
+            if (breathState.phaseIdx >= cfg.phases.length) {
+              breathState.phaseIdx = 0;
+              breathState.cycles += 1;
+            }
+            breathState.secLeft = cfg.phases[breathState.phaseIdx].sec;
+          }
+          updateBreathUI();
+        }, 1000);
+      }
+
+      document.getElementById('breath-mode-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-chip[data-bmode]');
+        if (!btn) return;
+        stopBreathing();
+        breathState.mode = btn.dataset.bmode;
+        breathState.cycles = 0;
+        breathState.phaseIdx = 0;
+        document.querySelectorAll('#breath-mode-pills .btn-chip').forEach((b) => {
+          const active = b.dataset.bmode === breathState.mode;
+          b.style.borderColor = active ? 'var(--primary)' : '';
+          b.style.color = active ? 'var(--primary)' : '';
+          b.style.background = active ? 'var(--primary-soft)' : '';
+        });
+        updateBreathUI();
+      });
+
+      btnBreathToggle.addEventListener('click', () => {
+        if (breathState.running) {
+          stopBreathing();
+          updateBreathUI();
+        } else {
+          startBreathing();
+        }
+      });
+
+      btnBreathReset.addEventListener('click', () => {
+        stopBreathing();
+        breathState.cycles = 0;
+        breathState.phaseIdx = 0;
+        updateBreathUI();
+      });
+
+      // 5-4-3-2-1 Grounding
+      const GROUNDING_STEPS = [
+        { count: 5, title: '👀 看一看：找出眼前能看到的 5 样东西', desc: '不用刻意挑选，随便看看周围的颜色、光线、桌面小物，看清 1 样点亮 1 个圆点。' },
+        { count: 4, title: '✋ 摸一摸：感受身体能触碰到的 4 种触感', desc: '比如衣领的质感、椅子靠背的硬度、指尖的温度或脚踩地面的踏实感。' },
+        { count: 3, title: '👂 听一听：捕捉周围能听到的 3 种声音', desc: '可以是远处的车流声、空调微风声，或者自己平稳的呼吸声。' },
+        { count: 2, title: '👃 闻一闻：留意空气中能分辨的 2 种气味', desc: '如果空气很淡，也可以闻一闻衣袖上的洗衣液味、茶香或手背的气息。' },
+        { count: 1, title: '💬 心里说：给自己 1 句温和安抚的话', desc: '例如“我现在在一个安全的地方，我可以慢一点，不用急着解决所有事”。' }
+      ];
+      let groundingStepIdx = 0;
+      let groundingChecked = [];
+
+      function renderGrounding() {
+        const container = document.getElementById('grounding-container');
+        if (groundingStepIdx >= GROUNDING_STEPS.length) {
+          container.innerHTML = `
+            <div class="grounding-step-box" style="text-align:center;padding:24px 16px;">
+              <div style="font-size:1.5rem;margin-bottom:6px;">🌱</div>
+              <strong style="display:block;font-size:1.02rem;margin-bottom:6px;">着陆练习完成</strong>
+              <p style="margin:0 0 14px;font-size:0.88rem;color:var(--text-secondary);">您已经顺利通过五感把自己带回此时此刻。注意一下此刻的肩膀、下巴与呼吸，是不是比刚才松弛了一点？</p>
+              <button type="button" class="btn btn-primary" id="btn-grounding-restart">再做一轮练习</button>
+            </div>
+          `;
+          document.getElementById('btn-grounding-restart').addEventListener('click', () => {
+            groundingStepIdx = 0;
+            groundingChecked = [];
+            renderGrounding();
+          });
+          return;
+        }
+
+        const step = GROUNDING_STEPS[groundingStepIdx];
+        const dots = Array.from({ length: step.count }, (_, i) => {
+          const checked = groundingChecked.includes(i);
+          return `<button type="button" class="g-dot${checked ? ' checked' : ''}" data-gidx="${i}">${checked ? '✓' : i + 1}</button>`;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="grounding-step-box">
+            <div style="font-size:0.78rem;color:var(--primary);font-weight:700;margin-bottom:4px;">第 ${groundingStepIdx + 1} / 5 步</div>
+            <strong style="display:block;font-size:0.98rem;margin-bottom:6px;">${step.title}</strong>
+            <div style="font-size:0.85rem;color:var(--text-secondary);">${step.desc}</div>
+            <div class="grounding-dots" id="grounding-dots">${dots}</div>
+            <input type="text" class="text-input" placeholder="选填：顺手记下刚才感知到的内容（无需保存）" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <button type="button" class="btn btn-ghost" id="btn-g-prev" ${groundingStepIdx === 0 ? 'disabled' : ''}>上一步</button>
+            <button type="button" class="btn btn-primary" id="btn-g-next">${groundingStepIdx === 4 ? '完成着陆练习' : '下一步'}</button>
+          </div>
+        `;
+
+        document.getElementById('grounding-dots').addEventListener('click', (e) => {
+          const dot = e.target.closest('.g-dot');
+          if (!dot) return;
+          const idx = Number(dot.dataset.gidx);
+          if (groundingChecked.includes(idx)) {
+            groundingChecked = groundingChecked.filter((x) => x !== idx);
+          } else {
+            groundingChecked.push(idx);
+          }
+          renderGrounding();
+        });
+        document.getElementById('btn-g-prev').addEventListener('click', () => {
+          if (groundingStepIdx > 0) { groundingStepIdx -= 1; groundingChecked = []; renderGrounding(); }
+        });
+        document.getElementById('btn-g-next').addEventListener('click', () => {
+          groundingStepIdx += 1;
+          groundingChecked = [];
+          renderGrounding();
+        });
+      }
+
+      // === Daily Mood & Sleep Check-in Logic ===
+      let selectedMood = 0;
+      const selectedCheckinTags = new Set();
+      const checkinDateEl = document.getElementById('checkin-date');
+      const checkinSleepEl = document.getElementById('checkin-sleep');
+      const checkinSleepValEl = document.getElementById('checkin-sleep-val');
+      const checkinNoteEl = document.getElementById('checkin-note');
+
+      function todayISO() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+      if (checkinDateEl) checkinDateEl.value = todayISO();
+
+      checkinSleepEl.addEventListener('input', () => {
+        checkinSleepValEl.textContent = `${checkinSleepEl.value} 小时`;
+      });
+
+      document.getElementById('checkin-mood-picker').addEventListener('click', (e) => {
+        const btn = e.target.closest('.mood-btn');
+        if (!btn) return;
+        selectedMood = Number(btn.dataset.mood);
+        document.querySelectorAll('#checkin-mood-picker .mood-btn').forEach((b) => {
+          b.classList.toggle('selected', Number(b.dataset.mood) === selectedMood);
+        });
+      });
+
+      document.getElementById('checkin-tags').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tag-btn');
+        if (!btn) return;
+        const tag = btn.dataset.tag;
+        if (selectedCheckinTags.has(tag)) selectedCheckinTags.delete(tag);
+        else selectedCheckinTags.add(tag);
+        btn.classList.toggle('selected', selectedCheckinTags.has(tag));
+      });
+
+      document.getElementById('btn-save-checkin').addEventListener('click', () => {
+        const date = checkinDateEl.value || todayISO();
+        const sleep = Number(checkinSleepEl.value);
+        const note = checkinNoteEl.value.trim();
+        const list = readStore(STORAGE_KEYS.checkins, []);
+        const filtered = list.filter((item) => item.date !== date);
+        filtered.push({ date, mood: selectedMood, sleep, tags: Array.from(selectedCheckinTags), note });
+        filtered.sort((a, b) => a.date.localeCompare(b.date));
+        writeStore(STORAGE_KEYS.checkins, filtered);
+        checkinNoteEl.value = '';
+        renderCheckinViews();
+        showToast(`已保存 ${date} 的情绪与睡眠打卡`);
+      });
+
+      function buildCheckinDualSVG(records) {
+        const recent = records.slice(-14);
+        if (recent.length === 0) return '';
+        const w = Math.max(560, recent.length * 52 + 80);
+        const h = 250;
+        const padL = 48, padR = 24;
+        const xStep = recent.length === 1 ? 0 : (w - padL - padR) / (recent.length - 1);
+        const xAt = (i) => recent.length === 1 ? (w / 2) : (padL + i * xStep);
+
+        // Mood top track: y 24..114 (0 at y=69, +3 at 24, -3 at 114)
+        const moodY = (m) => 69 - (m / 3) * 45;
+        const moodPts = recent.map((r, i) => `${xAt(i).toFixed(1)},${moodY(r.mood).toFixed(1)}`).join(' ');
+        const moodDots = recent.map((r, i) => {
+          const cx = xAt(i).toFixed(1), cy = moodY(r.mood).toFixed(1);
+          const color = r.mood >= 2 ? '#D97706' : r.mood <= -2 ? '#4F46E5' : '#2A7B76';
+          return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="${cx}" y="${Number(cy) - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)">${r.mood > 0 ? '+' + r.mood : r.mood}</text>`;
+        }).join('');
+
+        // Sleep bottom track: y 145..218 (0..14h)
+        const sleepBaseY = 218, sleepMaxH = 70;
+        const barW = Math.min(24, Math.max(14, (w - padL - padR) / Math.max(4, recent.length * 2)));
+        const sleepBars = recent.map((r, i) => {
+          const bh = Math.max(3, (Math.min(14, r.sleep) / 14) * sleepMaxH);
+          const x = (xAt(i) - barW / 2).toFixed(1);
+          const y = (sleepBaseY - bh).toFixed(1);
+          const color = (r.sleep >= 6 && r.sleep <= 9) ? '#0284C7' : '#F59E0B';
+          return `<rect x="${x}" y="${y}" width="${barW}" height="${bh.toFixed(1)}" rx="4" fill="${color}" opacity="0.82"/>
+                  <text x="${xAt(i).toFixed(1)}" y="${Number(y) - 4}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${r.sleep}h</text>
+                  <text x="${xAt(i).toFixed(1)}" y="236" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${r.date.slice(5)}</text>`;
+        }).join('');
+
+        const ref6Y = sleepBaseY - (6 / 14) * sleepMaxH;
+        const ref9Y = sleepBaseY - (9 / 14) * sleepMaxH;
+
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="每日情绪与睡眠双轨趋势图">
+            <rect x="${padL - 8}" y="18" width="${w - padL - padR + 16}" height="102" rx="8" fill="var(--surface-soft)" stroke="var(--border)"/>
+            <line x1="${padL - 8}" y1="69" x2="${w - padR + 8}" y2="69" stroke="var(--border-strong)" stroke-dasharray="4 4"/>
+            <text x="8" y="28" font-size="10" fill="var(--text-muted)">+3</text>
+            <text x="12" y="72" font-size="10" fill="var(--text-muted)">0</text>
+            <text x="10" y="116" font-size="10" fill="var(--text-muted)">-3</text>
+            ${recent.length > 1 ? `<polyline points="${moodPts}" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round"/>` : ''}
+            ${moodDots}
+            <rect x="${padL - 8}" y="${ref9Y.toFixed(1)}" width="${w - padL - padR + 16}" height="${(ref6Y - ref9Y).toFixed(1)}" fill="rgba(2, 132, 199, 0.08)"/>
+            <line x1="${padL - 8}" y1="${sleepBaseY}" x2="${w - padR + 8}" y2="${sleepBaseY}" stroke="var(--border-strong)"/>
+            <text x="6" y="156" font-size="10" fill="var(--text-muted)">睡眠</text>
+            <text x="6" y="169" font-size="9" fill="var(--text-muted)">6-9h</text>
+            ${sleepBars}
+          </svg>
+        `;
+      }
+
+      function renderCheckinViews() {
+        const list = readStore(STORAGE_KEYS.checkins, []).sort((a, b) => a.date.localeCompare(b.date));
+        const chartCard = document.getElementById('checkin-chart-card');
+        const listCard = document.getElementById('checkin-list-card');
+
+        if (list.length === 0) {
+          chartCard.innerHTML = '<h2 style="margin:0 0 6px;font-size:1.1rem;">情绪-睡眠双轨变化图</h2><p style="margin:0;font-size:0.86rem;color:var(--text-muted);">还没有打卡记录，保存今天的打卡后这里就会呈现趋势曲线与睡眠柱状图。</p>';
+          listCard.innerHTML = '<p style="margin:0;font-size:0.86rem;color:var(--text-muted);">暂无历史打卡明细。</p>';
+          return;
+        }
+
+        const avgSleep = (list.reduce((s, x) => s + x.sleep, 0) / list.length).toFixed(1);
+        chartCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h2 style="margin:0;font-size:1.1rem;">最近情绪与睡眠双轨趋势（共 ${list.length} 天 · 平均睡眠 ${avgSleep}h）</h2>
+            <span style="font-size:0.78rem;color:var(--text-muted);">浅蓝带表示 6–9 小时参考睡眠区</span>
+          </div>
+          <div class="chart-scroll-hint">← 左右滑动查看完整趋势 →</div>
+          <div class="chart-scroll">${buildCheckinDualSVG(list)}</div>
+        `;
+
+        const descList = [...list].reverse();
+        listCard.innerHTML = `
+          <h2 style="margin:0 0 12px;font-size:1.06rem;">打卡明细</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${descList.map((r) => `
+              <div class="history-record-card">
+                <div class="history-record-head">
+                  <div>
+                    <strong>${escapeHtml(r.date)}</strong>
+                    <span class="level-pill ${r.mood >= 2 || r.mood <= -2 ? 'level-mild' : 'level-ok'}" style="margin-left:8px;margin-top:0">情绪 ${r.mood > 0 ? '+' + r.mood : r.mood}</span>
+                    <span style="margin-left:8px;font-size:0.84rem;color:var(--text-secondary);">睡眠 <strong>${r.sleep}h</strong></span>
+                  </div>
+                  <button type="button" class="btn btn-ghost" data-del-date="${escapeHtml(r.date)}" style="padding:4px 10px;font-size:0.8rem;">删除</button>
+                </div>
+                ${r.tags && r.tags.length > 0 ? `<div class="symptom-chips">${r.tags.map((t) => `<span class="symptom-chip">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                ${r.note ? `<div style="font-size:0.85rem;color:var(--text-secondary);">${escapeHtml(r.note)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        listCard.querySelectorAll('[data-del-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetDate = btn.dataset.delDate;
+            const next = readStore(STORAGE_KEYS.checkins, []).filter((x) => x.date !== targetDate);
+            writeStore(STORAGE_KEYS.checkins, next);
+            renderCheckinViews();
+            showToast(`已删除 ${targetDate} 的打卡记录`);
+          });
+        });
+      }
+
+      document.getElementById('btn-export-checkins').addEventListener('click', () => {
+        const list = readStore(STORAGE_KEYS.checkins, []);
+        if (list.length === 0) { showToast('当前没有可导出的打卡记录'); return; }
+        downloadJSON(list, `mood-sleep-checkins-${todayISO()}.json`);
+      });
+
+      document.getElementById('btn-clear-checkins').addEventListener('click', () => {
+        writeStore(STORAGE_KEYS.checkins, []);
+        renderCheckinViews();
+        showToast('已清空全部本机打卡记录');
+      });
+
+      // === Re-test History & Trend View ===
+      const historyTrendFilter = new Set(['gad', 'phq', 'mdq', 'isi', 'pss', 'cdrisc']);
+
+      function buildHistoryTrendSVG(history, activeDims) {
+        if (history.length < 2 || activeDims.length === 0) return '';
+        const w = Math.max(580, history.length * 90 + 80);
+        const h = 230;
+        const padL = 44, padR = 24, padT = 20, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const xAt = (i) => padL + (i / (history.length - 1)) * plotW;
+        const yAt = (pct) => padT + plotH - (pct / 100) * plotH;
+
+        const gridLines = [0, 25, 50, 75, 100].map((v) => {
+          const y = yAt(v).toFixed(1);
+          return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <text x="6" y="${Number(y) + 3}" font-size="10" fill="var(--text-muted)">${v}%</text>`;
+        }).join('');
+
+        const xLabels = history.map((rec, i) => {
+          const label = rec.dateStr.split(' ')[0].slice(5) || `#${i + 1}`;
+          return `<text x="${xAt(i).toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${escapeHtml(label)}</text>`;
+        }).join('');
+
+        const linesSvg = activeDims.map((dim) => {
+          const pts = [];
+          const circles = [];
+          history.forEach((rec, i) => {
+            const m = rec.metrics && rec.metrics[dim];
+            if (!m) return;
+            const cx = xAt(i).toFixed(1);
+            const cy = yAt(m.pct).toFixed(1);
+            pts.push(`${cx},${cy}`);
+            circles.push(`<circle cx="${cx}" cy="${cy}" r="4.2" fill="${SCALES[dim].color}" stroke="#FFFFFF" stroke-width="1.5"><title>${SCALES[dim].shortName}: ${m.pct}% (${m.severityLabel})</title></circle>`);
+          });
+          if (pts.length === 0) return '';
+          const polyline = pts.length > 1
+            ? `<polyline points="${pts.join(' ')}" fill="none" stroke="${SCALES[dim].color}" stroke-width="2.4" stroke-linejoin="round"/>`
+            : '';
+          return polyline + circles.join('');
+        }).join('');
+
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="多次复测趋势折线图">${gridLines}${xLabels}${linesSvg}</svg>`;
+      }
+
+      function renderHistoryView() {
+        const area = document.getElementById('history-content-area');
+        const history = readStore(STORAGE_KEYS.history, []);
+
+        if (history.length === 0) {
+          area.innerHTML = `
+            <div class="card">
+              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">暂无已保存的复测记录。完成一次「心理测评」后，在报告页点击<strong>「保存到本机复测记录」</strong>，即可在这里追踪多次变化趋势。</p>
+            </div>
+          `;
+          return;
+        }
+
+        const recordedDims = DIM_ORDER.filter((d) => history.some((rec) => rec.metrics && rec.metrics[d]));
+        const visibleDims = recordedDims.filter((d) => historyTrendFilter.has(d));
+        const activeDims = visibleDims.length > 0 ? visibleDims : recordedDims.slice(0, 4);
+
+        let html = '';
+
+        if (history.length >= 2) {
+          html += `
+            <div class="card">
+              <h2 style="margin:0 0 6px;font-size:1.1rem;">多维度复测趋势折线对比（共 ${history.length} 次）</h2>
+              <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">点击下方维度胶囊可自由切换显示的曲线（纵轴为标准化强度 0%–100%，心理韧性越高越好）：</p>
+              <div class="tag-cloud" id="history-dim-filter">
+                ${recordedDims.map((d) => `
+                  <button type="button" class="tag-btn ${activeDims.includes(d) ? 'selected' : ''}" data-hdim="${d}" style="${activeDims.includes(d) ? `background:${SCALES[d].color};border-color:${SCALES[d].color}` : ''}">${SCALES[d].shortName}</button>
+                `).join('')}
+              </div>
+              <div class="chart-scroll-hint">← 左右滑动查看完整趋势 →</div>
+              <div class="chart-scroll">${buildHistoryTrendSVG(history, activeDims)}</div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="card">
+              <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">目前已保存 <strong>1</strong> 次测评记录。间隔 1–2 周再次完成测评并保存后，这里将自动生成多维度复测趋势折线图。</p>
+            </div>
+          `;
+        }
+
+        const descHistory = history.map((rec, idx) => ({ rec, prev: idx > 0 ? history[idx - 1] : null })).reverse();
+        html += `
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:1.08rem;">已保存的测评档案（按时间倒序）</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${descHistory.map(({ rec, prev }) => `
+                <div class="history-record-card">
+                  <div class="history-record-head">
+                    <strong>📅 ${escapeHtml(rec.dateStr)} · ${rec.dims.length} 个维度</strong>
+                    <button type="button" class="btn btn-ghost" data-del-rec="${escapeHtml(rec.id)}" style="padding:4px 10px;font-size:0.8rem;">删除</button>
+                  </div>
+                  <div class="history-chips">
+                    ${rec.dims.map((d) => {
+                      const m = rec.metrics[d];
+                      if (!m) return '';
+                      let deltaHtml = '';
+                      if (prev && prev.metrics && prev.metrics[d]) {
+                        const diff = m.total - prev.metrics[d].total;
+                        if (diff > 0) deltaHtml = `<span style="color:${SCALES[d].isPositive ? 'var(--ok)' : 'var(--high)'}"> ↑+${diff}</span>`;
+                        else if (diff < 0) deltaHtml = `<span style="color:${SCALES[d].isPositive ? 'var(--high)' : 'var(--ok)'}"> ↓${diff}</span>`;
+                        else deltaHtml = '<span style="color:var(--text-muted)"> →持平</span>';
+                      }
+                      return `<div class="history-metric-pill"><strong>${SCALES[d].shortName}</strong>：${m.total}/${m.max}（${m.severityLabel}）${deltaHtml}</div>`;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        area.innerHTML = html;
+
+        const filterEl = document.getElementById('history-dim-filter');
+        if (filterEl) {
+          filterEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-hdim]');
+            if (!btn) return;
+            const d = btn.dataset.hdim;
+            if (historyTrendFilter.has(d)) historyTrendFilter.delete(d);
+            else historyTrendFilter.add(d);
+            renderHistoryView();
+          });
+        }
+
+        area.querySelectorAll('[data-del-rec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delRec;
+            const next = readStore(STORAGE_KEYS.history, []).filter((x) => x.id !== id);
+            writeStore(STORAGE_KEYS.history, next);
+            renderHistoryView();
+            showToast('已删除该条复测记录');
+          });
+        });
+      }
+
+      document.getElementById('btn-export-history').addEventListener('click', () => {
+        const history = readStore(STORAGE_KEYS.history, []);
+        if (history.length === 0) { showToast('当前没有可导出的复测记录'); return; }
+        downloadJSON(history, `mental-health-history-${todayISO()}.json`);
+      });
+
+      document.getElementById('btn-clear-history').addEventListener('click', () => {
+        writeStore(STORAGE_KEYS.history, []);
+        state.lastSavedSnapshot = false;
+        renderHistoryView();
+        showToast('已清空全部本机复测记录');
+      });
+
+      function downloadJSON(data, filename) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // === Quiz Navigation Handlers ===
+      btnStart.addEventListener('click', () => {
+        if (state.selectedDims.length === 0) return;
+        buildQuizItems();
+        switchView('quiz');
+        renderQuestion();
+      });
+
+      btnQuit.addEventListener('click', () => {
+        clearTimeout(state.advanceTimer);
+        switchView('welcome');
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderQuestion();
+        }
+      });
+
+      btnNext.addEventListener('click', () => {
+        const isLast = state.currentIndex === state.items.length - 1;
+        if (!isLast) {
+          state.currentIndex += 1;
+          renderQuestion();
+          return;
+        }
+
+        const firstMissingIdx = state.items.findIndex((it) => state.answers[it.id] === undefined);
+        if (firstMissingIdx !== -1) {
+          state.currentIndex = firstMissingIdx;
+          renderQuestion();
+          showToast(`还有未作答题目，已为您跳转到第 ${firstMissingIdx + 1} 题`);
+          return;
+        }
+
+        renderReport();
+        switchView('report');
+      });
+
+      toggleAutoNext.addEventListener('change', (e) => {
+        state.autoAdvance = e.target.checked;
+      });
+
+      // Keyboard shortcuts 1..6 and ArrowLeft/ArrowRight
+      document.addEventListener('keydown', (e) => {
+        if (!views.quiz.classList.contains('active')) return;
+        const item = state.items[state.currentIndex];
+        if (!item) return;
+
+        if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (idx < item.options.length) {
+            e.preventDefault();
+            selectOption(item, item.options[idx].value);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (state.currentIndex > 0) {
+            e.preventDefault();
+            state.currentIndex -= 1;
+            renderQuestion();
+          }
+        } else if (e.key === 'ArrowRight') {
+          if (state.currentIndex < state.items.length - 1) {
+            e.preventDefault();
+            state.currentIndex += 1;
+            renderQuestion();
+          }
+        }
+      });
+
+      // Mobile touch swipe navigation on quiz view (left=next, right=prev)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      views.quiz.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      views.quiz.addEventListener('touchend', (e) => {
+        if (!views.quiz.classList.contains('active')) return;
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0 && state.currentIndex < state.items.length - 1) {
+            state.currentIndex += 1;
+            renderQuestion();
+          } else if (dx > 0 && state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            renderQuestion();
+          }
+        }
+      }, { passive: true });
+
+      // === PWA Install Prompt & Service Worker ===
+      (function initPWA() {
+        const isNativeCap = Boolean(
+          window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+        );
+        const isStandalone = Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+        const installBtn = document.getElementById('btn-install-app');
+        let deferredPrompt = null;
+
+        if (!isNativeCap && !isStandalone && installBtn) {
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'inline-flex';
+          });
+
+          const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+          if (isIOS) {
+            installBtn.style.display = 'inline-flex';
+          }
+
+          installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try {
+                const res = await deferredPrompt.userChoice;
+                if (res && res.outcome === 'accepted') {
+                  installBtn.style.display = 'none';
+                  showToast('正在安装到桌面，安装后可全屏离线使用');
+                }
+              } catch (err) {}
+              deferredPrompt = null;
+            } else if (isIOS) {
+              showToast('请点击 Safari 底部「分享」按钮 → 选择「添加到主屏幕」即可全屏使用');
+            } else {
+              showToast('可在浏览器菜单中选择「添加到主屏幕 / 安装应用」');
+            }
+          });
+        }
+
+        const isSecureSwOrigin =
+          window.location &&
+          (window.location.protocol === 'https:' ||
+           window.location.hostname === 'localhost' ||
+           window.location.hostname === '127.0.0.1');
+
+        if (!isNativeCap && isSecureSwOrigin && 'serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+      })();
+
+      applyPrefs();
+      updateModuleSummary();
+      updateBreathUI();
+      renderGrounding();
+    })();
+  </script>
+</body>
+</html>
