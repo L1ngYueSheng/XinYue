@@ -7,3 +7,4 @@ android/capacitor-cordova-android-plugins/build/
 android/local.properties
 .DS_Store
 *.log
+*.apk
