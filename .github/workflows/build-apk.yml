@@ -38,13 +38,46 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
-      - name: Build Debug APK
+      - name: Build & Sign Release APK
         run: |
           cd android
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../XinYue-latest.apk
+          ./gradlew assembleRelease --no-daemon
+
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
+          echo "Using build-tools: $BUILD_TOOLS"
+
+          keytool -genkeypair -v -keystore xinyue-release.jks -alias xinyue \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass xinyue123456 -keypass xinyue123456 \
+            -dname "CN=XinYue, OU=App, O=XinYue, L=CN, ST=CN, C=CN"
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks xinyue-release.jks \
+            --ks-key-alias xinyue \
+            --ks-pass pass:xinyue123456 \
+            --key-pass pass:xinyue123456 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out ../XinYue-latest.apk \
+            app/build/outputs/apk/release/app-release-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose ../XinYue-latest.apk
+          "$BUILD_TOOLS/aapt2" dump badging ../XinYue-latest.apk | head -n 20
+
+          APK_BYTES=$(stat -c%s ../XinYue-latest.apk)
+          APK_MB=$(awk "BEGIN {printf \"%.2f\", $APK_BYTES/1048576}")
+          APK_SHA=$(sha256sum ../XinYue-latest.apk | awk '{print $1}')
+          echo "APK_BYTES=$APK_BYTES" >> "$GITHUB_ENV"
+          echo "APK_MB=$APK_MB" >> "$GITHUB_ENV"
+          echo "APK_SHA=$APK_SHA" >> "$GITHUB_ENV"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -57,10 +90,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          NOTES=$(printf "每次推送代码自动编译更新（正式签名版 · targetSdk 35 · minSdk 26 / Android 8.0+）。\n\n- 文件名：\`XinYue-latest.apk\`\n- 文件大小：**%s MB**（%s 字节，下载后请核对大小是否完整）\n- SHA-256：\`%s\`\n\n点击下方 **XinYue-latest.apk** 即可在安卓手机直接下载安装。" "$APK_MB" "$APK_BYTES" "$APK_SHA")
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest XinYue-latest.apk --clobber
+            gh release edit latest --title "心悦 · 安卓版（最新构建）" --notes "$NOTES"
           else
             gh release create latest XinYue-latest.apk \
               --title "心悦 · 安卓版（最新构建）" \
-              --notes "每次推送代码自动编译更新。点击下方 XinYue-latest.apk 即可直接在安卓手机安装使用。"
+              --notes "$NOTES"
           fi
