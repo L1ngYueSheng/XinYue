@@ -10,6 +10,8 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -42,10 +44,23 @@ jobs:
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../XinYue-latest.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: xinyue-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: XinYue-latest.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest XinYue-latest.apk --clobber
+          else
+            gh release create latest XinYue-latest.apk \
+              --title "心悦 · 安卓版（最新构建）" \
+              --notes "每次推送代码自动编译更新。点击下方 XinYue-latest.apk 即可直接在安卓手机安装使用。"
+          fi
