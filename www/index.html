@@ -155,6 +155,18 @@
       transition: none !important;
     }
 
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 2147483646;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -2257,17 +2269,72 @@
         if (metaTheme) metaTheme.setAttribute('content', isNight ? '#121719' : '#F6F8F7');
       }
 
-      btnNight.addEventListener('click', () => {
+      let activeThemeTransition = null;
+
+      function toggleThemeWithRipple(originEl) {
         const next = !rootEl.classList.contains('theme-night');
         writeStore(STORAGE_KEYS.theme, next);
-        rootEl.classList.add('theme-switching');
-        applyPrefs();
-        void rootEl.offsetHeight;
-        requestAnimationFrame(() => {
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canViewTransition = typeof document.startViewTransition === 'function' && !reduceMotion;
+
+        if (!canViewTransition) {
+          rootEl.classList.add('theme-switching');
+          applyPrefs();
+          void rootEl.offsetHeight;
           requestAnimationFrame(() => {
-            rootEl.classList.remove('theme-switching');
+            requestAnimationFrame(() => {
+              rootEl.classList.remove('theme-switching');
+            });
           });
+          return;
+        }
+
+        if (activeThemeTransition) {
+          try { activeThemeTransition.skipTransition(); } catch (_) {}
+          activeThemeTransition = null;
+        }
+
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxR = Math.hypot(
+          Math.max(cx, window.innerWidth - cx),
+          Math.max(cy, window.innerHeight - cy)
+        );
+
+        rootEl.classList.add('theme-switching');
+        const transition = document.startViewTransition(() => {
+          applyPrefs();
+          void rootEl.offsetHeight;
         });
+        activeThemeTransition = transition;
+
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${cx}px ${cy}px)`,
+                `circle(${maxR}px at ${cx}px ${cy}px)`
+              ]
+            },
+            {
+              duration: 400,
+              easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+              fill: 'both',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        }).catch(() => {});
+
+        transition.finished.finally(() => {
+          if (activeThemeTransition === transition) activeThemeTransition = null;
+          rootEl.classList.remove('theme-switching');
+        });
+      }
+
+      btnNight.addEventListener('click', () => {
+        toggleThemeWithRipple(btnNight);
       });
 
       btnFont.addEventListener('click', () => {
