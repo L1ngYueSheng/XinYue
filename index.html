@@ -148,6 +148,13 @@
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    html.theme-switching,
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+      transition: none !important;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -158,7 +165,6 @@
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     button, input, textarea, select {
@@ -310,6 +316,7 @@
     }
 
     .view { display: none; }
+    .view:not(.active) { display: none !important; }
     .view.active { display: block; animation: fadeUp 0.24s ease-out; }
 
     @keyframes fadeUp {
@@ -839,7 +846,7 @@
     }
 
     /* Checkin View */
-    .checkin-stack { display: flex; flex-direction: column; gap: 18px; }
+    .view.checkin-stack.active { display: flex; flex-direction: column; gap: 18px; }
     .mood-picker {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -899,7 +906,7 @@
     }
 
     /* History View */
-    .history-stack { display: flex; flex-direction: column; gap: 18px; }
+    .view.history-stack.active { display: flex; flex-direction: column; gap: 18px; }
     .history-record-card {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -2253,7 +2260,14 @@
       btnNight.addEventListener('click', () => {
         const next = !rootEl.classList.contains('theme-night');
         writeStore(STORAGE_KEYS.theme, next);
+        rootEl.classList.add('theme-switching');
         applyPrefs();
+        void rootEl.offsetHeight;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            rootEl.classList.remove('theme-switching');
+          });
+        });
       });
 
       btnFont.addEventListener('click', () => {
