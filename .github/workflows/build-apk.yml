@@ -39,6 +39,11 @@ jobs:
         run: yes | "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Build & Sign Release APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           sed -i 's/\r$//' gradlew
@@ -49,10 +54,12 @@ jobs:
           BUILD_TOOLS="$(ls -d "$SDK_ROOT"/build-tools/* | sort -V | tail -n 1)"
           echo "Using build-tools: $BUILD_TOOLS"
 
-          keytool -genkeypair -v -keystore xinyue-release.jks -alias xinyue \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass xinyue123456 -keypass xinyue123456 \
-            -dname "CN=XinYue, OU=App, O=XinYue, L=CN, ST=CN, C=CN"
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::Missing Android release signing secrets (ANDROID_KEYSTORE_BASE64 / PASSWORD / ALIAS)"
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > xinyue-release.jks
 
           "$BUILD_TOOLS/zipalign" -p -f 4 \
             app/build/outputs/apk/release/app-release-unsigned.apk \
@@ -60,16 +67,18 @@ jobs:
 
           "$BUILD_TOOLS/apksigner" sign \
             --ks xinyue-release.jks \
-            --ks-key-alias xinyue \
-            --ks-pass pass:xinyue123456 \
-            --key-pass pass:xinyue123456 \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --out ../XinYue-latest.apk \
             app/build/outputs/apk/release/app-release-aligned.apk
 
-          "$BUILD_TOOLS/apksigner" verify --verbose ../XinYue-latest.apk
+          rm -f xinyue-release.jks
+
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs ../XinYue-latest.apk
           "$BUILD_TOOLS/aapt2" dump badging ../XinYue-latest.apk | head -n 20
 
           APK_BYTES=$(stat -c%s ../XinYue-latest.apk)
@@ -90,7 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NOTES=$(printf "每次推送代码自动编译更新（正式签名版 · targetSdk 35 · minSdk 26 / Android 8.0+）。\n\n- 文件名：\`XinYue-latest.apk\`\n- 文件大小：**%s MB**（%s 字节，下载后请核对大小是否完整）\n- SHA-256：\`%s\`\n\n点击下方 **XinYue-latest.apk** 即可在安卓手机直接下载安装。" "$APK_MB" "$APK_BYTES" "$APK_SHA")
+          NOTES=$(printf "每次推送代码自动编译更新（固定正式签名版 · targetSdk 35 · minSdk 26 / Android 8.0+ · 从 v1.0.5 起支持直接覆盖升级，保留打卡与复测数据）。\n\n- 文件名：\`XinYue-latest.apk\`\n- 文件大小：**%s MB**（%s 字节，下载后请核对大小是否完整）\n- SHA-256：\`%s\`\n\n点击下方 **XinYue-latest.apk** 即可在安卓手机直接下载安装。" "$APK_MB" "$APK_BYTES" "$APK_SHA")
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest XinYue-latest.apk --clobber
             gh release edit latest --title "心悦 · 安卓版（最新构建）" --notes "$NOTES"
